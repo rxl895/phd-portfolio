@@ -26,4 +26,4 @@ python3 -m http.server 8000
 This is the PhD-era portfolio. The MS-era academic site lives at the separate `rxl895.github.io` repo (custom domain: `ritikalamba.site`) — that one is untouched.
 
 To serve this one on GitHub Pages: in repo settings → Pages, set source to `main` branch, root (`/`). It will be served at:
-**https://rxl895.github.io/portfolio/**
+**https://rxl895.github.io/phd-portfolio/** (and via custom-domain CNAME, **https://ritikalamba.site/phd-portfolio/**)
