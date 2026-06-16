@@ -23,7 +23,7 @@ python3 -m http.server 8000
 
 ## Deploy (GitHub Pages)
 
-The repo is named `rxl895.github.io`, so GitHub Pages serves `index.html` automatically at:
-**https://rxl895.github.io/**
+This is the PhD-era portfolio. The MS-era academic site lives at the separate `rxl895.github.io` repo (custom domain: `ritikalamba.site`) — that one is untouched.
 
-In repo settings → Pages, ensure the source is `main` branch, root (`/`).
+To serve this one on GitHub Pages: in repo settings → Pages, set source to `main` branch, root (`/`). It will be served at:
+**https://rxl895.github.io/portfolio/**
