@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280"
+     fill="none" stroke="#1F1F1F" stroke-width="3"
+     stroke-linejoin="round" stroke-linecap="round">
+
+  <!-- ============================================================
+       Geometric minimalist owl perched on a tree branch.
+       Sleek charcoal line-art with metallic gold accents.
+       ============================================================ -->
+
+  <!-- ============ TREE BRANCH (background layer) ============ -->
+  <g>
+    <!-- Main horizontal branch -->
+    <path d="M 12 248
+             Q 60 244 110 246
+             Q 180 248 228 244"
+          stroke="#6B5436" stroke-width="14" fill="none"/>
+    <!-- branch shading (slightly darker top edge) -->
+    <path d="M 18 244
+             Q 70 240 120 242
+             Q 180 244 222 240"
+          stroke="#8B6F4E" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Small leaf accent on the right -->
+    <path d="M 210 242
+             Q 222 232 232 240
+             Q 222 248 210 242 Z"
+          fill="#B5C5AC" stroke="#1F1F1F" stroke-width="1.8"/>
+    <path d="M 218 242 L 226 238" stroke="#1F1F1F" stroke-width="1" fill="none"/>
+    <!-- Tiny knob on left -->
+    <circle cx="22" cy="248" r="2.5" fill="#6B5436" stroke="none"/>
+  </g>
+
+  <!-- ============ OWL ============ -->
+
+  <!-- BODY + HEAD silhouette (geometric teardrop) -->
+  <path d="M 120 36
+           L 80 60
+           L 68 130
+           Q 58 200 120 222
+           Q 182 200 172 130
+           L 160 60 Z"
+        fill="#FFFFFF"/>
+
+  <!-- EAR TUFTS (sharp triangles) -->
+  <path d="M 80 60  L 68 26 L 94 50 Z" fill="#FFFFFF"/>
+  <path d="M 160 60 L 172 26 L 146 50 Z" fill="#FFFFFF"/>
+
+  <!-- FACIAL DISC frames (two large eye-rings) -->
+  <circle cx="95"  cy="100" r="24" fill="#FFFFFF"/>
+  <circle cx="145" cy="100" r="24" fill="#FFFFFF"/>
+
+  <!-- INNER EYES (filled charcoal) -->
+  <circle cx="95"  cy="100" r="14" fill="#1F1F1F" stroke="none"/>
+  <circle cx="145" cy="100" r="14" fill="#1F1F1F" stroke="none"/>
+
+  <!-- PUPIL HIGHLIGHTS (gold dot + tiny white shine) -->
+  <circle cx="99"  cy="96" r="3.5" fill="#B88E3C" stroke="none"/>
+  <circle cx="149" cy="96" r="3.5" fill="#B88E3C" stroke="none"/>
+  <circle cx="92"  cy="106" r="1.4" fill="#FFFFFF" stroke="none"/>
+  <circle cx="142" cy="106" r="1.4" fill="#FFFFFF" stroke="none"/>
+
+  <!-- BEAK (gold diamond) -->
+  <path d="M 120 122 L 110 142 L 120 152 L 130 142 Z"
+        fill="#B88E3C" stroke="#1F1F1F" stroke-width="2"/>
+
+  <!-- CHEST V-FEATHER chevrons -->
+  <path d="M 88  172 L 120 192 L 152 172" stroke-width="2"/>
+  <path d="M 96  196 L 120 210 L 144 196" stroke-width="2"/>
+
+  <!-- TALONS gripping the branch -->
+  <line x1="105" y1="222" x2="105" y2="244" stroke-width="2.6"/>
+  <line x1="135" y1="222" x2="135" y2="244" stroke-width="2.6"/>
+  <!-- Curled claw tips wrapping around the branch -->
+  <path d="M 99  244 Q 99  254 92  252" stroke-width="2.2" fill="none"/>
+  <path d="M 105 244 Q 105 256 105 257" stroke-width="2.2" fill="none"/>
+  <path d="M 111 244 Q 111 254 118 252" stroke-width="2.2" fill="none"/>
+  <path d="M 129 244 Q 129 254 122 252" stroke-width="2.2" fill="none"/>
+  <path d="M 135 244 Q 135 256 135 257" stroke-width="2.2" fill="none"/>
+  <path d="M 141 244 Q 141 254 148 252" stroke-width="2.2" fill="none"/>
+
+</svg>

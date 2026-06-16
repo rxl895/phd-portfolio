@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# CV PDF — excluded for now (may contain personal contact info).
+# To include: remove the line below and re-commit.
+Ritika_Lamba_CV.pdf

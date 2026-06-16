@@ -1,0 +1,5399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ritika Lamba — PhD · AI Researcher</title>
+  <meta name="description" content="PhD student at Case Western Reserve University specializing in Autonomous Systems, Computer Vision, and Trustworthy AI. ICLR-published first author." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Rose Quartz + Lavender palette */
+      --cream:        #FCF7F4;
+      --cream-2:      #F8EFE9;
+      --rose:         #F4B6C2;
+      --rose-soft:    #FAD8DF;
+      --lavender:     #C8B6E2;
+      --lavender-soft:#E0D4F0;
+      --mauve:        #EFA1B6;       /* light pink — was muted purple */
+      --mauve-deep:   #D67E97;       /* deeper pink — was deep purple */
+      --peach:        #FFD4B8;
+      --peach-soft:   #FFE9DA;
+      --gold:         #D9B679;
+      --ink:          #0A0A0A;       /* near-black for headlines + body text */
+      --ink-soft:     #1F1F1F;       /* slightly softer for paragraph body */
+      --ink-mute:     #707070;       /* small labels / meta text */
+      --white:        #FFFFFF;
+      --border:       rgba(45, 42, 50, 0.08);
+      --shadow-sm:    0 2px 8px rgba(139, 111, 142, 0.08);
+      --shadow-md:    0 8px 24px rgba(139, 111, 142, 0.12);
+      --shadow-lg:    0 20px 50px rgba(139, 111, 142, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+    html, body { transition: background-color 0.6s ease, color 0.6s ease; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+
+    /* Pure white background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: -3;
+    }
+
+    /* Disable gingham + planets/stars + black-grid layers */
+    body::after { display: none; }
+    .bg-stars   { display: none; }
+    .bg-grid    { display: none; }
+
+    /* Golden check grid — the only background pattern */
+    .bg-grid-gold {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(0deg,  rgba(184, 142, 60, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 142, 60, 0.16) 1px, transparent 1px);
+      background-size: 36px 36px;
+      background-repeat: repeat;
+    }
+
+    /* === Strip all decorative pink/peach gradient bloom layers === */
+    .blob,
+    .contact-bloom,
+    .contact-sparkle,
+    .cv-card::before,
+    .cv-card::after,
+    .contact-form::before,
+    .contact-form::after,
+    .demo-card::before,
+    .pub-card::before,
+    .news-body::before { display: none !important; }
+
+    /* Decorative SVG floating shapes */
+    .decor {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    h1 { font-size: clamp(48px, 7vw, 96px); line-height: 1.02; font-weight: 600; }
+    h2 { font-size: clamp(32px, 4.5vw, 52px); line-height: 1.1; }
+    h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; }
+    .italic { font-style: italic; color: var(--mauve); }
+    p  { color: var(--ink-soft); }
+    a  { color: var(--mauve-deep); text-decoration: none; transition: color 0.2s ease; }
+    a:hover { color: var(--ink); }
+
+    /* === Floating glass rectangle nav (70% width) === */
+    nav.topnav {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      padding: 14px 22px 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      width: 70%;
+      max-width: 1200px;
+      min-width: 560px;
+      background: rgba(255, 255, 255, 0.45);
+      -webkit-backdrop-filter: blur(24px) saturate(1.8);
+              backdrop-filter: blur(24px) saturate(1.8);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      box-shadow:
+        0 0 0 1px rgba(214, 126, 151, 0.18),
+        0 14px 38px rgba(214, 126, 151, 0.16),
+        0 4px 10px rgba(214, 126, 151, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    nav.topnav .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+    nav.topnav .brand-pet {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFE1E8 0%, #E0D4F0 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 0 1.5px rgba(214, 126, 151, 0.22),
+        0 4px 10px rgba(214, 126, 151, 0.25);
+    }
+    nav.topnav .brand-pet img {
+      width: 30px;
+      height: 30px;
+      pointer-events: none;
+    }
+    nav.topnav ul {
+      display: inline-flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+    nav.topnav a {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      transition: color 0.2s ease;
+    }
+    nav.topnav a:hover { color: var(--mauve-deep); }
+    /* Brand stays mixed-case (proper noun) */
+    nav.topnav .brand { text-transform: none; letter-spacing: 0; }
+    nav.topnav .cta-link {
+      padding: 11px 22px;
+      background: linear-gradient(135deg, var(--mauve-deep), var(--mauve));
+      color: #FFFFFF !important;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 6px 16px rgba(214, 126, 151, 0.35);
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+    }
+    nav.topnav .cta-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(214, 126, 151, 0.45);
+      color: #FFFFFF !important;
+    }
+    @media (max-width: 900px) {
+      nav.topnav { width: calc(100% - 24px); min-width: 0; border-radius: 14px; padding: 12px 14px; gap: 18px; }
+      nav.topnav .brand { font-size: 16px; gap: 10px; }
+      nav.topnav .brand-pet { width: 34px; height: 34px; }
+      nav.topnav .brand-pet img { width: 26px; height: 26px; }
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      padding: 110px 6vw 90px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--mauve);
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      padding-top: 140px;
+      text-align: center;
+    }
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 72ch;
+    }
+    .hero-text .hello {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--mauve);
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+    .hero-text h1 .name {
+      background: linear-gradient(135deg, var(--ink) 0%, var(--mauve-deep) 60%, var(--mauve) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-text h1 .accent {
+      color: var(--rose);
+      font-style: italic;
+      position: relative;
+    }
+    .hero-text .tagline {
+      font-size: clamp(16px, 1.6vw, 19px);
+      color: var(--ink-soft);
+      max-width: 56ch;
+      margin: 28px auto 32px;
+      line-height: 1.65;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+      justify-content: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .chip svg { width: 14px; height: 14px; color: var(--mauve); }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 14px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mauve-deep), var(--mauve));
+      color: var(--cream);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--cream);
+    }
+    .btn-ghost {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--mauve);
+      color: var(--mauve-deep);
+    }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* === Hero portrait card (decorative graphic since we don't have a real photo) === */
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4/5;
+      margin: 0 auto;
+    }
+    .portrait-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 220px 220px 28px 28px;
+      background: linear-gradient(160deg, var(--rose-soft) 0%, var(--lavender-soft) 60%, var(--peach-soft) 100%);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transform: rotate(-2deg);
+    }
+    .portrait-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.6), transparent 50%),
+        radial-gradient(circle at 70% 75%, rgba(139, 111, 142, 0.18), transparent 60%);
+    }
+    /* Floating sticker badges */
+    .sticker {
+      position: absolute;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      z-index: 3;
+    }
+    .sticker .ico {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sticker .ico svg { width: 18px; height: 18px; }
+    .sticker.s1 { top: 8%; right: -8%; animation: floaty 6s ease-in-out infinite; }
+    .sticker.s1 .ico { background: var(--rose-soft); color: var(--mauve-deep); }
+    .sticker.s2 { bottom: 18%; left: -10%; animation: floaty 7s ease-in-out infinite 0.7s; }
+    .sticker.s2 .ico { background: var(--lavender-soft); color: var(--mauve-deep); }
+    .sticker.s3 { bottom: -3%; right: 8%; animation: floaty 8s ease-in-out infinite 1.2s; }
+    .sticker.s3 .ico { background: var(--peach-soft); color: var(--mauve-deep); }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    /* Initials monogram inside portrait card */
+    .monogram {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 220px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      z-index: 1;
+    }
+
+    /* Hero decorative shapes */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .blob.b1 { width: 220px; height: 220px; background: var(--rose); top: 80px; left: -50px; }
+    .blob.b2 { width: 180px; height: 180px; background: var(--lavender); top: 50%; right: 40%; }
+
+    /* ===== Cute dinosaur mascot ===== */
+    .dino-mascot {
+      position: absolute;
+      bottom: 30px;
+      right: -40px;
+      width: 130px;
+      height: auto;
+      z-index: 4;
+      filter: drop-shadow(0 12px 24px rgba(139, 111, 142, 0.25));
+      animation: dino-bob 4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    @keyframes dino-bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-8px) rotate(2deg); }
+    }
+    .dino-mascot:hover {
+      animation-play-state: paused;
+      cursor: pointer;
+    }
+    .dino-mascot .dino-eye {
+      animation: dino-blink 5s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes dino-blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      94%, 96% { transform: scaleY(0.1); }
+    }
+    /* Speech bubble next to dino */
+    .dino-hello {
+      position: absolute;
+      bottom: 110px;
+      right: 100px;
+      background: var(--white);
+      border-radius: 18px 18px 18px 4px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow-md);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--mauve-deep);
+      z-index: 4;
+      animation: floaty 6s ease-in-out infinite 0.3s;
+      white-space: nowrap;
+    }
+    @media (max-width: 900px) {
+      .dino-mascot { right: 10px; bottom: 10px; width: 100px; }
+      .dino-hello  { right: 110px; bottom: 80px; font-size: 12px; }
+    }
+
+    /* === SECTION COMMON === */
+    section {
+      align-items: center;
+    }
+    section > * { width: 100%; }
+    .section-head {
+      max-width: 70ch;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+    .section-head .eyebrow { justify-content: center; }
+    .section-head .eyebrow::before { display: none; }
+    .section-head h2 {
+      margin: 0 auto 14px;
+      max-width: 20ch;
+    }
+    .section-head p {
+      font-size: 17px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin: 0 auto;
+    }
+    /* Centered max-widths for inner content blocks */
+    .timeline,
+    .projects-grid,
+    .skills-grid,
+    .certs-grid,
+    .honors-hero,
+    .pub-grid,
+    .lang-row,
+    .education-card,
+    .pet-showcase,
+    .cv-card,
+    .cv-actions {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .lang-row { justify-content: center; }
+    .cv-actions { justify-content: center; }
+
+    /* === ABOUT === */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .about-grid { grid-template-columns: 1.4fr 1fr; gap: 80px; }
+    }
+    .about-text p { font-size: 17px; line-height: 1.75; margin-bottom: 16px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text .lead {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+    .about-text .lead::before {
+      content: "“";
+      font-size: 60px;
+      line-height: 0.6;
+      color: var(--rose);
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .quick-facts {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .quick-facts::before {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, var(--rose-soft), transparent);
+      border-radius: 50%;
+    }
+    .quick-facts h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+      position: relative;
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-row .k { font-size: 13px; color: var(--ink-mute); }
+    .fact-row .v { font-size: 14px; font-weight: 500; color: var(--ink); text-align: right; }
+
+    /* === EXPERIENCE / TIMELINE === */
+    .timeline {
+      position: relative;
+      padding-left: 38px;
+      max-width: 980px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 14px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--rose) 0%, var(--lavender) 50%, var(--peach) 100%);
+      border-radius: 1px;
+    }
+    .tl-item {
+      position: relative;
+      padding-bottom: 48px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item .tl-node {
+      position: absolute;
+      left: -38px;
+      top: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .tl-item .tl-node::after {
+      content: "";
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+    .tl-item:nth-child(2) .tl-node { border-color: var(--lavender); }
+    .tl-item:nth-child(2) .tl-node::after { background: var(--lavender); }
+    .tl-item:nth-child(3) .tl-node { border-color: var(--peach); }
+    .tl-item:nth-child(3) .tl-node::after { background: var(--peach); }
+    .tl-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .tl-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .tl-card .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tl-card .tl-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .tl-card .tl-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--mauve);
+      letter-spacing: 0.06em;
+    }
+    .tl-card .tl-org {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .tl-card .tl-org strong { color: var(--mauve-deep); font-weight: 600; }
+    .tl-card .tl-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    .tl-card .tl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .tl-card .tl-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      background: var(--cream-2);
+      border-radius: 999px;
+      color: var(--mauve-deep);
+    }
+
+    /* === PROJECTS === */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 700px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .project-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 180px; height: 180px;
+      background: var(--accent-soft, var(--rose-soft));
+      border-radius: 50%;
+      opacity: 0.55;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover::before { transform: scale(1.2); }
+    .project-card .pj-emoji {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      background: var(--accent-soft, var(--rose-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 18px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .project-card h3 {
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .project-card .pj-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--mauve);
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .project-card .pj-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .project-card .pj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      position: relative;
+    }
+    .project-card .pj-stack .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--mauve-deep);
+    }
+
+    /* === NEWS & UPDATES timeline === */
+    .news-list {
+      max-width: 900px;
+      margin: 12px auto 0;
+      position: relative;
+    }
+    .news-list::before {
+      content: "";
+      position: absolute;
+      left: 80px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--rose) 0%, var(--lavender) 50%, var(--peach) 100%);
+      border-radius: 1px;
+      opacity: 0.45;
+    }
+    .news-item {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 28px;
+      padding: 14px 0;
+      position: relative;
+      align-items: flex-start;
+    }
+    .news-date {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: 12px;
+      position: relative;
+      text-align: right;
+    }
+    .news-date::after {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: 16px;
+      width: 16px; height: 16px;
+      background: var(--white);
+      border: 3px solid var(--rose);
+      border-radius: 50%;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(214, 126, 151, 0.25);
+    }
+    .news-item:nth-child(2) .news-date::after { border-color: var(--lavender); }
+    .news-item:nth-child(3) .news-date::after { border-color: var(--peach); }
+    .news-item:nth-child(4) .news-date::after { border-color: var(--rose); }
+    .news-item:nth-child(5) .news-date::after { border-color: var(--lavender); }
+    .news-item:nth-child(6) .news-date::after { border-color: var(--peach); }
+
+    .news-month {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .news-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+      margin-top: 4px;
+    }
+    .news-body {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .news-body:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--rose);
+    }
+    .news-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mauve-deep);
+      margin-bottom: 8px;
+    }
+    .news-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .news-body p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .news-list::before { left: 44px; }
+      .news-item { grid-template-columns: 50px 1fr; gap: 22px; }
+      .news-date::after { right: -18px; }
+      .news-year { font-size: 18px; }
+    }
+
+    /* === LIVE RESEARCH DEMOS === */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 16px auto 0;
+    }
+    @media (min-width: 1000px) {
+      .demos-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .demo-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .demo-card::before {
+      content: "";
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, var(--demo-accent-soft, var(--rose-soft)), transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .demo-head { position: relative; z-index: 1; }
+    .demo-head .demo-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      color: var(--demo-accent, var(--mauve));
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-head .demo-eyebrow::before {
+      content: "●";
+      color: var(--demo-accent, var(--mauve));
+      animation: demo-pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes demo-pulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
+      50%      { opacity: 1; transform: scale(1.1); }
+    }
+    .demo-head h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .demo-head .demo-tag {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* === SPOKE — Plutchik wheel demo === */
+    #spokeDemo { --demo-accent: #C76C8A; --demo-accent-soft: var(--rose-soft); }
+    .spoke-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 360px;
+      margin: 0 auto;
+      z-index: 1;
+    }
+    .spoke-stage svg { width: 100%; height: 100%; display: block; }
+    .spoke-sector {
+      cursor: pointer;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform-origin: center;
+    }
+    .spoke-sector:hover { opacity: 0.85; }
+    .spoke-sector text {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      fill: rgba(45, 42, 50, 0.75);
+      text-anchor: middle;
+      pointer-events: none;
+      font-weight: 500;
+    }
+    .spoke-center-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 11px;
+      fill: var(--ink-mute);
+      text-anchor: middle;
+    }
+    .spoke-target {
+      transition: cx 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), cy 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+    .spoke-target-glow {
+      transition: cx 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), cy 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+    .spoke-line {
+      transition: opacity 0.4s ease, x2 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), y2 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      stroke-dasharray: 4 4;
+    }
+    .spoke-controls {
+      display: flex;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .spoke-controls input {
+      flex: 1;
+      padding: 12px 16px;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      transition: all 0.25s ease;
+    }
+    .spoke-controls input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--demo-accent, var(--rose));
+      box-shadow: 0 0 0 4px rgba(244, 182, 194, 0.22);
+    }
+    .spoke-controls input::placeholder {
+      color: var(--ink-mute);
+      font-style: italic;
+    }
+    .spoke-controls button {
+      padding: 12px 18px;
+      background: linear-gradient(135deg, var(--demo-accent, var(--rose)), var(--mauve-deep));
+      color: var(--cream);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .spoke-controls button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(199, 108, 138, 0.35);
+    }
+    .spoke-readout {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 13px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 16px;
+      align-items: baseline;
+    }
+    .spoke-readout .ro-key {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--ink-mute);
+      text-transform: uppercase;
+    }
+    .spoke-readout .ro-val {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .spoke-readout .ro-val.match { color: var(--demo-accent, #C76C8A); }
+    .spoke-readout .ro-val.opp { color: #5C7AB6; }
+    .spoke-readout .ro-val.kin { color: #6B8E5C; }
+    .spoke-hints {
+      font-size: 11.5px;
+      color: var(--ink-mute);
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+    .spoke-hints button {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      color: var(--mauve-deep);
+      cursor: pointer;
+      margin-right: 4px;
+      margin-bottom: 4px;
+      transition: all 0.2s ease;
+    }
+    .spoke-hints button:hover {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+    }
+
+    /* === Diffusion Reasoning demo === */
+    #diffusionDemo { --demo-accent: #6B7DC8; --demo-accent-soft: var(--lavender-soft); }
+    .diff-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .diff-presets button {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .diff-presets button:hover { color: var(--ink); border-color: var(--demo-accent); }
+    .diff-presets button.active {
+      background: linear-gradient(135deg, var(--demo-accent), var(--mauve-deep));
+      color: var(--cream);
+      border-color: transparent;
+    }
+    .diff-stage {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--lavender-soft) 100%);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      min-height: 240px;
+      overflow: hidden;
+    }
+    .diff-stage::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--demo-accent) 50%, transparent 100%);
+      opacity: 0;
+      animation: diff-scan 3s ease-in-out infinite;
+    }
+    .diff-stage.running::before { opacity: 1; }
+    @keyframes diff-scan {
+      0% { transform: translateY(0); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(240px); opacity: 0; }
+    }
+    .diff-line {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 10px;
+      padding: 10px 14px;
+      border-left: 3px solid;
+      backdrop-filter: blur(4px);
+    }
+    .diff-line.p1 { border-left-color: var(--rose); }
+    .diff-line.p2 { border-left-color: var(--lavender); }
+    .diff-line.conclusion {
+      border-left-color: var(--demo-accent);
+      background: rgba(255, 255, 255, 0.92);
+      min-height: 60px;
+      position: relative;
+    }
+    .diff-line .dl-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      color: var(--ink-mute);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .diff-line .dl-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.5;
+      font-family: 'Inter', sans-serif;
+    }
+    .diff-line.conclusion .dl-text {
+      font-family: 'JetBrains Mono', 'DM Mono', monospace;
+      font-size: 13.5px;
+      letter-spacing: 0.01em;
+    }
+    .diff-line .dl-text .noise-char {
+      color: var(--ink-mute);
+      opacity: 0.6;
+    }
+    .diff-line .dl-text .clean-char {
+      color: var(--ink);
+      opacity: 1;
+      animation: char-settle 0.3s ease;
+    }
+    @keyframes char-settle {
+      0% { transform: translateY(-2px) scale(1.1); color: var(--demo-accent); }
+      100% { transform: translateY(0) scale(1); color: var(--ink); }
+    }
+    .diff-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--ink-mute);
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+    .diff-meter .meter-track {
+      flex: 1;
+      height: 6px;
+      background: var(--cream-2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .diff-meter .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--lavender), var(--demo-accent));
+      border-radius: 3px;
+      transition: width 0.15s linear;
+    }
+    .diff-meter .meter-pct {
+      font-weight: 500;
+      color: var(--demo-accent);
+      min-width: 36px;
+      text-align: right;
+    }
+    .diff-run-btn {
+      padding: 12px 22px;
+      background: linear-gradient(135deg, var(--demo-accent), var(--mauve-deep));
+      color: var(--cream);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      align-self: flex-start;
+      position: relative;
+      z-index: 1;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(107, 125, 200, 0.35);
+    }
+    .diff-run-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(107, 125, 200, 0.45); }
+    .diff-run-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .diff-run-btn svg { width: 14px; height: 14px; }
+
+    /* === EDUCATION === */
+    .education-card {
+      background: linear-gradient(135deg, var(--white) 0%, var(--rose-soft) 100%);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 1000px;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 700px) {
+      .education-card { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; }
+    }
+    .education-card::after {
+      content: "";
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, var(--lavender-soft), transparent 70%);
+      border-radius: 50%;
+    }
+    .edu-emblem {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 1;
+    }
+    .edu-emblem svg { width: 44px; height: 44px; color: var(--mauve-deep); }
+    .edu-info { position: relative; z-index: 1; }
+    .edu-info h3 { margin-bottom: 6px; }
+    .edu-info .edu-line {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .edu-info .edu-awards {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .edu-info .edu-awards .award {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      padding: 5px 11px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--mauve-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .edu-info .edu-awards .award::before {
+      content: "✦";
+      color: var(--gold);
+    }
+    .edu-gpa {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .edu-gpa .gpa-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--mauve-deep), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+    .edu-gpa .gpa-lbl {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--mauve);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* === SKILLS === */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 700px) {
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .skill-cat {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 26px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .skill-cat .sc-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .skill-cat .sc-ico {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--rose-soft);
+      color: var(--mauve-deep);
+    }
+    .skill-cat:nth-child(2) .sc-ico { background: var(--lavender-soft); }
+    .skill-cat:nth-child(3) .sc-ico { background: var(--peach-soft); }
+    .skill-cat .sc-ico svg { width: 20px; height: 20px; }
+    .skill-cat .sc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .skill-cat .sc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-cat .sc-tag {
+      font-size: 12.5px;
+      padding: 6px 12px;
+      background: var(--cream);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+    }
+    .skill-cat .sc-tag:hover {
+      background: var(--rose-soft);
+      color: var(--mauve-deep);
+    }
+
+    /* === CERTIFICATIONS === */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 700px) {
+      .certs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1100px) {
+      .certs-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .cert-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+    .cert-row:hover {
+      transform: translateX(4px);
+      border-color: var(--rose);
+      box-shadow: var(--shadow-sm);
+    }
+    .cert-row .cert-ico {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--rose-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--mauve-deep);
+    }
+    .cert-row .cert-ico svg { width: 18px; height: 18px; }
+    .cert-row .cert-info { flex: 1; min-width: 0; }
+    .cert-row .cert-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .cert-row .cert-org {
+      font-size: 12px;
+      color: var(--ink-mute);
+      margin-top: 2px;
+    }
+    .cert-row .cert-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--mauve);
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    /* === HONORS & AWARDS === */
+    .honors-hero {
+      background: linear-gradient(135deg, var(--rose-soft) 0%, var(--lavender-soft) 50%, var(--peach-soft) 100%);
+      border-radius: 36px;
+      padding: 50px;
+      position: relative;
+      overflow: hidden;
+      max-width: 1100px;
+    }
+    .honors-hero::before {
+      content: "✦";
+      position: absolute;
+      top: 20px; right: 30px;
+      font-size: 80px;
+      color: var(--white);
+      opacity: 0.6;
+    }
+    .honors-hero::after {
+      content: "✿";
+      position: absolute;
+      bottom: 30px; left: 40px;
+      font-size: 100px;
+      color: var(--white);
+      opacity: 0.4;
+    }
+    .honors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 30px;
+      position: relative;
+    }
+    @media (min-width: 700px) {
+      .honors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .honor-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 22px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: all 0.3s ease;
+    }
+    .honor-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-md);
+    }
+    .honor-card .h-crown {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #F5D58B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .honor-card .h-crown svg { width: 22px; height: 22px; }
+    .honor-card .h-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .honor-card .h-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--mauve-deep);
+      letter-spacing: 0.06em;
+    }
+
+    /* === PUBLICATIONS === */
+    .pub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 1000px;
+    }
+    .pub-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 24px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--rose);
+      transition: all 0.3s ease;
+    }
+    .pub-card:nth-child(2) { border-left-color: var(--lavender); }
+    .pub-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .pub-card .pub-venue {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      margin-bottom: 6px;
+    }
+    .pub-card .pub-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .pub-card .pub-date {
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+
+    /* === LANGUAGES === */
+    .lang-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      max-width: 900px;
+    }
+    .lang {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 16px 22px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .lang .lang-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .lang .lang-level {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--mauve-deep);
+      padding: 3px 10px;
+      background: var(--rose-soft);
+      border-radius: 999px;
+    }
+    .lang:nth-child(2) .lang-level { background: var(--lavender-soft); }
+    .lang:nth-child(3) .lang-level { background: var(--peach-soft); }
+    .lang:nth-child(4) .lang-level { background: var(--cream-2); }
+
+    /* === CV SECTION === */
+    .cv-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .cv-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 50px clamp(28px, 4vw, 56px);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      max-width: 1100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cv-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle at top right, var(--rose-soft), transparent 65%);
+      pointer-events: none;
+    }
+    .cv-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle at bottom left, var(--lavender-soft), transparent 65%);
+      pointer-events: none;
+    }
+    .cv-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      position: relative;
+    }
+    @media (min-width: 800px) {
+      .cv-header { grid-template-columns: 1.4fr 1fr; align-items: end; }
+    }
+    .cv-header .cv-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.5vw, 48px);
+      font-weight: 600;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--ink) 0%, var(--mauve-deep) 60%, var(--mauve) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+    .cv-header .cv-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--mauve);
+      font-size: 17px;
+      margin-bottom: 0;
+    }
+    .cv-header .cv-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+    .cv-header .cv-contact-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cv-header .cv-contact-list svg {
+      width: 13px; height: 13px;
+      color: var(--mauve);
+    }
+
+    .cv-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      position: relative;
+    }
+    @media (min-width: 800px) {
+      .cv-body { grid-template-columns: 1.6fr 1fr; gap: 48px; }
+    }
+    .cv-section {
+      margin-bottom: 28px;
+    }
+    .cv-section:last-child { margin-bottom: 0; }
+    .cv-section .cv-h {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cv-section .cv-h::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--mauve);
+    }
+    .cv-section p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+    .cv-job {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .cv-job:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .cv-job .cv-job-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .cv-job .cv-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .cv-job .cv-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 11.5px;
+      color: var(--mauve);
+      letter-spacing: 0.05em;
+    }
+    .cv-job .cv-org {
+      font-size: 13px;
+      color: var(--mauve-deep);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .cv-job .cv-desc {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .cv-skill-group {
+      margin-bottom: 14px;
+    }
+    .cv-skill-group:last-child { margin-bottom: 0; }
+    .cv-skill-group .cv-skill-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mauve-deep);
+      margin-bottom: 6px;
+    }
+    .cv-skill-group .cv-skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cv-skill-group .cv-skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--ink-soft);
+    }
+
+    .cv-list { list-style: none; padding: 0; }
+    .cv-list li {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      padding: 4px 0 4px 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .cv-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0; top: 4px;
+      color: var(--rose);
+      font-size: 10px;
+    }
+
+    /* Print-friendly */
+    @media print {
+      nav.topnav, .dino-mascot, .dino-hello, .sticker,
+      #hero, #about, #experience, #projects, #education,
+      #skills, #certifications, #honors, #publications,
+      #languages, #contact, footer, .blob, body::before, body::after, .bg-stars, .bg-grid, .bg-grid-gold { display: none !important; }
+      body { background: white !important; }
+      #cv { padding: 0 !important; }
+      .cv-card { box-shadow: none !important; border: none !important; }
+      .cv-card::before, .cv-card::after { display: none !important; }
+    }
+
+    /* === PET SHOWCASE SECTION === */
+    .pet-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      max-width: 1100px;
+      margin-top: 8px;
+    }
+    @media (min-width: 800px) {
+      .pet-showcase { grid-template-columns: 1fr 1.2fr; gap: 60px; }
+    }
+    .ps-stage {
+      position: relative;
+      aspect-ratio: 1;
+      max-width: 380px;
+      margin: 0 auto;
+      width: 100%;
+      background: radial-gradient(circle at 50% 60%, var(--rose-soft) 0%, var(--lavender-soft) 60%, transparent 90%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ps-aura {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.7), transparent 70%);
+      animation: ps-aura-pulse 4s ease-in-out infinite;
+    }
+    @keyframes ps-aura-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50%      { transform: scale(1.06); opacity: 1; }
+    }
+    .ps-dino {
+      width: 65%;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(139, 111, 142, 0.25));
+      animation: ps-dino-float 4.5s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes ps-dino-float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-14px) rotate(2deg); }
+    }
+    .ps-sparkle {
+      position: absolute;
+      font-size: 24px;
+      animation: ps-sparkle-twinkle 3s ease-in-out infinite;
+      z-index: 2;
+      color: var(--gold);
+    }
+    .ps-s1 { top: 12%;  left: 18%; animation-delay: 0s;   color: var(--rose); }
+    .ps-s2 { top: 22%;  right: 14%; animation-delay: 0.8s; color: var(--lavender); font-size: 30px; }
+    .ps-s3 { bottom: 25%; left: 8%;  animation-delay: 1.6s; color: var(--gold); }
+    .ps-s4 { bottom: 18%; right: 18%; animation-delay: 2.2s; color: var(--rose); font-size: 26px; }
+    @keyframes ps-sparkle-twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0); }
+      50%      { opacity: 1; transform: scale(1.2) rotate(15deg); }
+    }
+    .ps-info { position: relative; }
+    .ps-info h3 {
+      font-size: clamp(22px, 2.6vw, 30px);
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .ps-info p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .ps-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--mauve-deep);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .ps-arrow svg { width: 44px; height: 44px; }
+    .ps-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 600px) {
+      .ps-features { grid-template-columns: 1fr 1fr; }
+    }
+    .ps-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+    }
+    .ps-features li:hover {
+      transform: translateX(3px);
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+    .ps-features li span { font-size: 18px; }
+    .ps-features li strong { color: var(--ink); font-weight: 600; }
+    .ps-tip {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--rose-soft), var(--lavender-soft));
+      border-radius: 12px;
+      font-size: 13.5px !important;
+      color: var(--mauve-deep) !important;
+      font-style: italic;
+      margin: 0 !important;
+    }
+
+    /* ============================================================
+       SIDE WEB PET — Floating widget visible on every page
+       ============================================================ */
+    .pet-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      font-family: 'Inter', sans-serif;
+    }
+    .pet-bubble {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFE1E8 0%, #E0D4F0 100%);
+      border: 4px solid var(--white);
+      box-shadow: 0 8px 20px rgba(139, 111, 142, 0.28);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pet-bubble-bob 3.4s ease-in-out infinite;
+    }
+    .pet-bubble:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 28px rgba(139, 111, 142, 0.36);
+    }
+    .pet-bubble:active { transform: scale(0.95); }
+    @keyframes pet-bubble-bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+    .pet-bubble-img {
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+    }
+    .pet-notif {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #FF6B8A, #E84A78);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--white);
+      box-shadow: 0 2px 6px rgba(232, 74, 120, 0.4);
+      animation: pet-notif-pop 0.4s ease;
+    }
+    @keyframes pet-notif-pop {
+      0%   { transform: scale(0); }
+      70%  { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .pet-card {
+      position: absolute;
+      bottom: 92px;
+      right: 0;
+      width: 300px;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 48px rgba(139, 111, 142, 0.22);
+      padding: 18px;
+      border: 1px solid var(--border);
+      transform-origin: bottom right;
+      animation: pet-card-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pet-card[hidden] { display: none !important; }
+    @keyframes pet-card-in {
+      from { opacity: 0; transform: scale(0.6) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .pet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .pet-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .pet-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+      cursor: pointer;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pet-name:hover { color: var(--mauve-deep); }
+    .pet-edit-name {
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: 0.5;
+      font-size: 12px;
+      padding: 4px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .pet-edit-name:hover { opacity: 1; transform: rotate(10deg); }
+    .pet-collapse {
+      background: var(--cream-2);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--ink-mute);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .pet-collapse:hover { background: var(--rose-soft); color: var(--mauve-deep); }
+
+    .pet-stage {
+      background: linear-gradient(135deg, var(--rose-soft) 0%, var(--lavender-soft) 100%);
+      border-radius: 18px;
+      padding: 22px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      min-height: 130px;
+    }
+    .pet-img {
+      width: 90px;
+      height: 90px;
+      filter: drop-shadow(0 4px 10px rgba(139,111,142,0.2));
+      transition: filter 0.4s ease;
+      animation: pet-idle 3.2s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes pet-idle {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-8px) rotate(2deg); }
+    }
+    .pet-img.eating {
+      animation: pet-eat 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes pet-eat {
+      0%   { transform: scale(1) rotate(0); }
+      35%  { transform: scale(1.25) rotate(-8deg); }
+      70%  { transform: scale(1.1) rotate(6deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    .pet-img.playing {
+      animation: pet-play 0.7s ease;
+    }
+    @keyframes pet-play {
+      0%, 100% { transform: rotate(0) scale(1); }
+      25%      { transform: rotate(-15deg) scale(1.08); }
+      50%      { transform: translateY(-10px) rotate(0); }
+      75%      { transform: rotate(15deg) scale(1.08); }
+    }
+    .pet-img.petting {
+      animation: pet-cuddle 0.6s ease;
+    }
+    @keyframes pet-cuddle {
+      0%, 100% { transform: scale(1); }
+      30%      { transform: scale(1.12) translateY(-4px); }
+      60%      { transform: scale(1.08); }
+    }
+    .pet-img.sad {
+      filter: hue-rotate(220deg) saturate(0.4) brightness(0.85) drop-shadow(0 4px 10px rgba(139,111,142,0.15));
+    }
+    .pet-status {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--mauve-deep);
+      letter-spacing: 0.16em;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+    .pet-msg {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--white);
+      border-radius: 14px;
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(139,111,142,0.18);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      animation: pet-msg-pop 2.5s ease forwards;
+      z-index: 3;
+      font-weight: 500;
+    }
+    @keyframes pet-msg-pop {
+      0%   { opacity: 0; transform: translate(-50%, 8px); }
+      15%  { opacity: 1; transform: translate(-50%, 0); }
+      80%  { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -8px); }
+    }
+    .pet-sparkle-fx {
+      position: absolute;
+      font-size: 22px;
+      pointer-events: none;
+      animation: pet-sparkle-up 1.1s ease forwards;
+      z-index: 2;
+    }
+    @keyframes pet-sparkle-up {
+      0%   { opacity: 0; transform: translateY(0) scale(0.4); }
+      20%  { opacity: 1; transform: translateY(-8px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-60px) scale(0.8) rotate(20deg); }
+    }
+
+    .pet-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pet-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pet-stat-icon {
+      font-size: 14px;
+      width: 18px;
+      text-align: center;
+    }
+    .pet-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--cream-2);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .pet-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #hungerBar { background: linear-gradient(90deg, var(--peach), #FFB59A); }
+    #happyBar  { background: linear-gradient(90deg, #FF9FB4, var(--rose)); }
+    .pet-stat-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--ink-mute);
+      min-width: 24px;
+      text-align: right;
+    }
+
+    .pet-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pet-btn {
+      padding: 10px 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .pet-btn .ico { font-size: 18px; }
+    .pet-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      box-shadow: 0 4px 12px rgba(244, 182, 194, 0.3);
+    }
+    .pet-btn:active { transform: scale(0.96); }
+    .pet-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .pet-btn[data-action="play"]:hover { border-color: var(--lavender); background: var(--lavender-soft); }
+    .pet-btn[data-action="pet"]:hover  { border-color: var(--peach); background: var(--peach-soft); }
+
+    .pet-foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--ink-mute);
+    }
+    .pet-level {
+      font-family: 'DM Mono', monospace;
+      flex-shrink: 0;
+      color: var(--mauve-deep);
+    }
+    .pet-level strong { color: var(--ink); }
+    .pet-xp-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--cream-2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .pet-xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--lavender), var(--mauve-deep));
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    .pet-reset {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--ink-mute);
+      padding: 4px;
+      transition: all 0.2s ease;
+    }
+    .pet-reset:hover { color: var(--mauve-deep); transform: rotate(-90deg); }
+
+    @media (max-width: 600px) {
+      .pet-widget { bottom: 16px; right: 16px; }
+      .pet-card { width: 280px; }
+      .pet-bubble { width: 64px; height: 64px; }
+      .pet-bubble-img { width: 44px; height: 44px; }
+    }
+
+    /* === MINI GAME · Dino Runner (legacy, unused) === */
+    .game-card {
+      background: linear-gradient(135deg, var(--cream) 0%, var(--rose-soft) 100%);
+      border-radius: 28px;
+      padding: 32px clamp(20px, 4vw, 44px);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      max-width: 1100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-card::before {
+      content: "✿";
+      position: absolute;
+      top: 20px; left: 30px;
+      font-size: 60px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .game-card::after {
+      content: "✦";
+      position: absolute;
+      bottom: 20px; right: 30px;
+      font-size: 50px;
+      color: var(--gold);
+      opacity: 0.45;
+    }
+    .game-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .game-head h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 2.4vw, 28px);
+      color: var(--ink);
+    }
+    .game-head .game-hint {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--mauve-deep);
+      letter-spacing: 0.06em;
+    }
+    .game-head .game-hint kbd {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--ink);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    }
+    .game-scores {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .game-score {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 100px;
+    }
+    .game-score .k {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--mauve);
+      text-transform: uppercase;
+    }
+    .game-score .v {
+      font-family: 'DM Mono', monospace;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--mauve-deep);
+    }
+    .game-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 800/220;
+      max-height: 240px;
+      background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 0 30px rgba(244, 182, 194, 0.15);
+    }
+    .game-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .game-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px 10px 22px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .game-overlay.is-hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 10px); }
+    .game-overlay .overlay-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--mauve-deep);
+      white-space: nowrap;
+    }
+    .game-overlay .overlay-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .game-overlay .overlay-cta {
+      padding: 8px 18px;
+      background: linear-gradient(135deg, var(--mauve-deep), var(--mauve));
+      color: var(--cream);
+      border: none;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .game-overlay .overlay-cta:hover { transform: translateY(-2px); }
+    @media (max-width: 600px) {
+      .game-overlay .overlay-title { font-size: 13px; }
+      .game-overlay .overlay-sub { display: none; }
+    }
+
+    /* === CONTACT / FOOTER === */
+    .contact {
+      text-align: center;
+      padding: 130px 6vw 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact h2 {
+      font-size: clamp(42px, 6.5vw, 78px);
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .contact h2 .accent { color: var(--rose); font-style: italic; }
+    .contact h2 .italic { color: var(--mauve); font-style: italic; }
+    .contact .sub {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 56ch;
+      margin: 0 auto 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Decorative floating blooms */
+    .contact-bloom {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      animation: bloom-float 7s ease-in-out infinite;
+    }
+    .contact-bloom svg { width: 100%; height: 100%; display: block; }
+    .contact-bloom.b1 { top: 60px;  left: 4%;  width: 60px; opacity: 0.6; animation-delay: 0s; }
+    .contact-bloom.b2 { top: 120px; right: 8%; width: 80px; opacity: 0.55; animation-delay: 1.4s; }
+    .contact-bloom.b3 { bottom: 240px; left: 8%; width: 70px; opacity: 0.5; animation-delay: 2.8s; }
+    .contact-bloom.b4 { top: 280px; left: 30%; width: 36px; opacity: 0.7; animation-delay: 0.8s; }
+    .contact-bloom.b5 { bottom: 200px; right: 14%; width: 44px; opacity: 0.6; animation-delay: 2s; }
+    @keyframes bloom-float {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50%      { transform: translateY(-14px) rotate(10deg); }
+    }
+    .contact-sparkle {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      pointer-events: none;
+      z-index: 0;
+      animation: contact-twinkle 3.5s ease-in-out infinite;
+    }
+    .contact-sparkle.sp1 { top: 80px;  left: 20%; font-size: 22px; color: var(--rose);     animation-delay: 0s; }
+    .contact-sparkle.sp2 { top: 160px; right: 22%; font-size: 28px; color: var(--lavender); animation-delay: 1.2s; }
+    .contact-sparkle.sp3 { bottom: 200px; left: 18%; font-size: 18px; color: var(--gold);   animation-delay: 0.6s; }
+    .contact-sparkle.sp4 { bottom: 280px; right: 28%; font-size: 24px; color: var(--rose);  animation-delay: 1.8s; }
+    @keyframes contact-twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.85) rotate(0); }
+      50%      { opacity: 1; transform: scale(1.15) rotate(20deg); }
+    }
+
+    /* Hero card grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 920px;
+      margin: 56px auto 36px;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-card {
+      position: relative;
+      padding: 28px 28px 24px;
+      background: var(--white);
+      border-radius: 22px;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.4s ease,
+                  border-color 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .contact-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 40px rgba(139, 111, 142, 0.22);
+      border-color: var(--cc-accent, var(--rose));
+    }
+    .contact-card .cc-blob {
+      position: absolute;
+      top: -55px; right: -55px;
+      width: 170px; height: 170px;
+      background: radial-gradient(circle, var(--cc-blob-color, var(--rose-soft)), transparent 70%);
+      border-radius: 50%;
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+    .contact-card:hover .cc-blob { transform: scale(1.5); }
+    .contact-card .cc-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cc-icon-bg, var(--rose-soft));
+      color: var(--cc-accent, var(--mauve-deep));
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--cc-accent, var(--rose)) 25%, transparent);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .contact-card:hover .cc-icon { transform: rotate(-6deg) scale(1.06); }
+    .contact-card .cc-icon svg { width: 26px; height: 26px; }
+    .contact-card .cc-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-card .cc-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .contact-card .cc-sub {
+      font-size: 12.5px;
+      color: var(--ink-mute);
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-card .cc-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--cc-accent, var(--mauve-deep));
+      margin-top: 14px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      z-index: 1;
+      transition: gap 0.3s ease;
+    }
+    .contact-card:hover .cc-action { gap: 12px; }
+    .contact-card .cc-action svg { width: 14px; height: 14px; }
+    .contact-card[data-tone="rose"]     { --cc-accent: #C76C8A; --cc-blob-color: var(--rose-soft);     --cc-icon-bg: var(--rose-soft); }
+    .contact-card[data-tone="lavender"] { --cc-accent: #8B6F8E; --cc-blob-color: var(--lavender-soft); --cc-icon-bg: var(--lavender-soft); }
+    .contact-card[data-tone="peach"]    { --cc-accent: #C57B5C; --cc-blob-color: var(--peach-soft);    --cc-icon-bg: var(--peach-soft); }
+    .contact-card[data-tone="gold"]     { --cc-accent: #B89855; --cc-blob-color: rgba(217, 182, 121, 0.28); --cc-icon-bg: rgba(217, 182, 121, 0.22); }
+
+    /* === Contact form === */
+    .contact-form {
+      max-width: 720px;
+      margin: 16px auto 30px;
+      background: var(--white);
+      border-radius: 28px;
+      padding: 36px clamp(22px, 4vw, 40px);
+      box-shadow: 0 16px 40px rgba(139, 111, 142, 0.18);
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+      text-align: left;
+      overflow: hidden;
+    }
+    .contact-form::before {
+      content: "";
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, var(--rose-soft), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .contact-form::after {
+      content: "";
+      position: absolute;
+      bottom: -70px; left: -70px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, var(--lavender-soft), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .cf-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .cf-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(244, 182, 194, 0.5);
+    }
+    .cf-icon svg { width: 24px; height: 24px; }
+    .cf-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+    .cf-sub {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+    .cf-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 620px) {
+      .cf-row { grid-template-columns: 1fr 1fr; }
+    }
+    .cf-field {
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .cf-row .cf-field { margin-bottom: 0; }
+    .cf-field label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 7px;
+    }
+    .cf-field label .req { color: var(--rose); }
+    .cf-field input,
+    .cf-field textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: all 0.25s ease;
+      resize: vertical;
+    }
+    .cf-field input::placeholder,
+    .cf-field textarea::placeholder {
+      color: var(--ink-mute);
+      font-style: italic;
+    }
+    .cf-field input:focus,
+    .cf-field textarea:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(244, 182, 194, 0.22);
+    }
+    .cf-field textarea {
+      min-height: 140px;
+      line-height: 1.55;
+    }
+    .cf-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .cf-hint {
+      font-size: 12px;
+      color: var(--ink-mute);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 32ch;
+      line-height: 1.4;
+    }
+    .cf-hint svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--mauve); }
+    .cf-submit {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 24px;
+      background: linear-gradient(135deg, var(--mauve-deep), var(--mauve));
+      color: var(--cream);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 18px rgba(139, 111, 142, 0.35);
+      letter-spacing: 0.02em;
+    }
+    .cf-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(139, 111, 142, 0.45);
+    }
+    .cf-submit:active { transform: scale(0.97); }
+    .cf-submit svg { width: 16px; height: 16px; transition: transform 0.25s ease; }
+    .cf-submit:hover svg { transform: translateX(4px); }
+    .cf-status {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      display: none;
+      position: relative;
+      z-index: 1;
+      align-items: center;
+      gap: 10px;
+    }
+    .cf-status.is-on { display: flex; }
+    .cf-status.ok {
+      background: linear-gradient(135deg, #EAF5DC, #F2FAE5);
+      border: 1px solid #B8C9A8;
+      color: #4A6638;
+    }
+    .cf-status.err {
+      background: #FFE3E8;
+      border: 1px solid #F4B6C2;
+      color: #8B2F4A;
+    }
+    .cf-status svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .contact-tagline {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--mauve-deep);
+      margin: 32px auto 60px;
+      max-width: 50ch;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-tagline .ct-dash {
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--mauve);
+      vertical-align: middle;
+      margin: 0 14px;
+      opacity: 0.6;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-mute);
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    footer .heart { color: var(--rose); }
+
+    /* === Animated owl-on-branch footer playground === */
+    .dino-playground {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 30px auto 10px;
+      height: 240px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .dino-grass-line { display: none; }
+    .dino-wanderer {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .dino-bobber {
+      animation: dino-hover 3.4s ease-in-out infinite;
+    }
+    .footer-dino {
+      width: 200px;
+      height: auto;
+      display: block;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.25s ease;
+      transform-origin: center bottom;
+    }
+    .footer-dino:hover { transform: scale(1.05); }
+
+    @keyframes dino-hover {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+
+    /* Per-part idle animations — owl edition */
+    .footer-dino .dino-body-group {
+      transform-origin: 120px 200px;
+      animation: dino-breathe 3.2s ease-in-out infinite;
+    }
+    .footer-dino .dino-head-group {
+      transform-origin: 120px 130px;
+      animation: head-look 6.5s ease-in-out infinite;
+    }
+    .footer-dino .dino-eye {
+      transform-origin: 120px 100px;
+      animation: dino-blink 5.5s steps(1, end) infinite;
+    }
+    .footer-dino .dino-mouth-open { opacity: 0; transition: opacity 0.2s ease; }
+    .footer-dino .dino-blush      { opacity: 0; transition: opacity 0.3s ease; }
+    .footer-dino .dino-heart      { opacity: 0; }
+
+    @keyframes dino-breathe {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.018, 1.012); }
+    }
+    @keyframes head-look {
+      0%, 35%, 100% { transform: rotate(0deg); }
+      45%, 55%      { transform: rotate(-7deg); }
+      75%, 85%      { transform: rotate(5deg); }
+    }
+    @keyframes dino-blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      94%, 96%      { transform: scaleY(0.06); }
+    }
+
+    /* === Reaction states triggered by pet widget actions === */
+    .footer-dino.feeding {
+      animation: dino-react-eat 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .footer-dino.feeding .dino-mouth-closed { opacity: 0; }
+    .footer-dino.feeding .dino-mouth-open   { opacity: 1; }
+    @keyframes dino-react-eat {
+      0%, 100% { transform: scale(1); }
+      35%      { transform: scale(1.10, 0.95) translateY(-4px); }
+      70%      { transform: scale(0.97, 1.05); }
+    }
+
+    .footer-dino.playing {
+      animation: dino-react-play 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes dino-react-play {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      30%      { transform: translateY(-32px) rotate(-6deg); }
+      60%      { transform: translateY(-12px) rotate(4deg); }
+      80%      { transform: translateY(-2px) rotate(-2deg); }
+    }
+
+    .footer-dino.petting .dino-head-group {
+      animation: head-cuddle 0.7s ease;
+    }
+    .footer-dino.petting .dino-blush { opacity: 0.8; }
+    .footer-dino.petting .dino-heart { animation: heart-pop 1s ease forwards; }
+    @keyframes head-cuddle {
+      0%, 100% { transform: rotate(0deg); }
+      40%      { transform: rotate(-15deg); }
+      70%      { transform: rotate(8deg); }
+    }
+    @keyframes heart-pop {
+      0%   { opacity: 0; transform: translateY(0) scale(0.4); }
+      30%  { opacity: 1; transform: translateY(-10px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-40px) scale(0.6) rotate(15deg); }
+    }
+
+    /* Floating FX emojis above the dino (food, hearts, sparkles) */
+    .dino-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .dino-fx-pop {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      animation: fx-rise 1.4s ease forwards;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+    }
+    @keyframes fx-rise {
+      0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(0); }
+      18%  { opacity: 1; transform: translateY(-12px) scale(1.15) rotate(8deg); }
+      100% { opacity: 0; transform: translateY(-70px) scale(0.9) rotate(-12deg); }
+    }
+
+    .dino-hint {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--mauve-deep);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .dino-hint::before, .dino-hint::after {
+      content: "✿";
+      color: var(--rose);
+      margin: 0 8px;
+      font-style: normal;
+      font-size: 11px;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.is-in { opacity: 1; transform: translateY(0); }
+
+    /* Mobile nav: hide menu, keep brand + CTA */
+    @media (max-width: 720px) {
+      nav.topnav { padding: 14px 5vw; }
+      nav.topnav ul li:not(:last-child) { display: none; }
+      section { padding: 80px 5vw 60px; }
+      .hero { padding-top: 120px; }
+      .sticker { display: none; }
+      .monogram { font-size: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Faint planets + stars sprinkle layer -->
+  <div class="bg-stars" aria-hidden="true"></div>
+  <!-- Thin black checker grid overlay -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <!-- Gold checker grid (slightly offset, gilt-edge effect) -->
+  <div class="bg-grid-gold" aria-hidden="true"></div>
+
+  <!-- ============ TOP NAV ============ -->
+  <nav class="topnav">
+    <a href="#hero" class="brand">
+      <span class="brand-pet">
+        <img src="./dino.svg" alt="" />
+      </span>
+      Ritika Lamba
+    </a>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#demos">Demos</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact" class="cta-link">Get in touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+
+    <div class="hero-text reveal">
+      <div class="hello">Hello, I'm</div>
+      <h1>
+        <span class="name">Ritika</span>
+        <span class="accent">Lamba</span>
+      </h1>
+      <p class="tagline">
+        <strong style="color:var(--ink)">PhD student</strong> at
+        <strong style="color:var(--ink)">Case Western Reserve University</strong>
+        researching <strong style="color:var(--ink)">Autonomous Systems</strong>,
+        <strong style="color:var(--ink)">Computer Vision</strong>, and
+        <strong style="color:var(--ink)">Trustworthy AI</strong>.
+        Three first-author ICLR papers. Optimized distributed systems by 97.4%.
+        Building algorithms that machines and humans can both trust.
+      </p>
+
+      <div class="hero-chips">
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Cleveland, Ohio
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          PhD · Case Western Reserve
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+          CV · LLMs · GNNs
+        </span>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">
+          See my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <div class="section-head reveal">
+      <span class="eyebrow">Publications</span>
+      <h2>What I've <span class="italic">written</span></h2>
+    </div>
+
+    <div class="pub-grid">
+      <div class="pub-card reveal">
+        <div class="pub-venue">First Author · Affective NLP</div>
+        <div class="pub-title">SPOKE: Structured Plutchik Opposition and Kinship Embeddings for Geometrically Grounded Affective Attention</div>
+        <div class="pub-date">A geometric framework encoding Plutchik's wheel of emotions into transformer representations — recovering near-perfect emotional structure while matching or surpassing strong baselines on multiple affective NLP benchmarks.</div>
+      </div>
+      <div class="pub-card reveal">
+        <div class="pub-venue">First Author · ICLR 2026 Workshop</div>
+        <div class="pub-title">Diffusion Reasoning for Formal Logic</div>
+        <div class="pub-date">A framework using diffusion models to enforce deductive consistency in Large Language Models for autonomous reasoning tasks.</div>
+      </div>
+      <div class="pub-card reveal">
+        <div class="pub-venue">First Author · ICLR 2026 Workshop</div>
+        <div class="pub-title">SHAPE: Hessian Adaptive Parameter Estimation</div>
+        <div class="pub-date">Second-order optimization methods that accelerate convergence in high-dimensional model scaling and post-training alignment.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE RESEARCH DEMOS ============ -->
+  <section id="demos">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live demos</span>
+      <h2>Try my <span class="italic">research</span></h2>
+      <p>Two of my papers in tiny interactive form — Plutchik wheel projection (SPOKE) and noise-to-conclusion diffusion (Diffusion Reasoning).</p>
+    </div>
+
+    <div class="demos-grid">
+      <!-- SPOKE -->
+      <article class="demo-card reveal" id="spokeDemo">
+        <header class="demo-head">
+          <div class="demo-eyebrow">SPOKE · Live</div>
+          <h3>Plutchik Wheel Projection</h3>
+          <p class="demo-tag">Type any word — watch SPOKE place it onto the affective geometry, then highlight its <strong>opposite</strong> (across the wheel) and <strong>kinship</strong> (neighbouring emotions).</p>
+        </header>
+
+        <div class="spoke-stage">
+          <svg id="spokeSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="spoke-controls">
+          <input type="text" id="spokeInput" placeholder="try: love, fear, awe, rage..." autocomplete="off" />
+          <button id="spokeBtn" type="button">Project →</button>
+        </div>
+
+        <div class="spoke-readout" id="spokeReadout">
+          <span class="ro-key">Closest</span><span class="ro-val match" id="roMatch">—</span>
+          <span class="ro-key">Opposite</span><span class="ro-val opp" id="roOpp">—</span>
+          <span class="ro-key">Kinship</span><span class="ro-val kin" id="roKin">—</span>
+        </div>
+
+        <div class="spoke-hints">
+          Try:
+          <button data-word="joy" type="button">joy</button>
+          <button data-word="love" type="button">love</button>
+          <button data-word="awe" type="button">awe</button>
+          <button data-word="rage" type="button">rage</button>
+          <button data-word="grief" type="button">grief</button>
+          <button data-word="optimism" type="button">optimism</button>
+        </div>
+      </article>
+
+      <!-- DIFFUSION REASONING -->
+      <article class="demo-card reveal" id="diffusionDemo">
+        <header class="demo-head">
+          <div class="demo-eyebrow">Diffusion Reasoning · Live</div>
+          <h3>Premise → Conclusion (denoising)</h3>
+          <p class="demo-tag">Pick a syllogism. The conclusion starts as pure noise and gradually denoises into a deductively consistent statement — the core idea of using diffusion to enforce logical consistency in LLMs.</p>
+        </header>
+
+        <div class="diff-presets" id="diffPresets"></div>
+
+        <div class="diff-stage" id="diffStage">
+          <div class="diff-line p1">
+            <div class="dl-label">Premise 1</div>
+            <div class="dl-text" id="diffP1">—</div>
+          </div>
+          <div class="diff-line p2">
+            <div class="dl-label">Premise 2</div>
+            <div class="dl-text" id="diffP2">—</div>
+          </div>
+          <div class="diff-line conclusion">
+            <div class="dl-label">Conclusion <small style="opacity:.7">(denoising)</small></div>
+            <div class="dl-text" id="diffConclusion">click run to start</div>
+          </div>
+        </div>
+
+        <div class="diff-meter">
+          <span>Logical consistency</span>
+          <div class="meter-track"><div class="meter-fill" id="diffMeter"></div></div>
+          <span class="meter-pct" id="diffPct">0%</span>
+        </div>
+
+        <button class="diff-run-btn" id="diffRun" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Run diffusion
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ NEWS & UPDATES ============ -->
+  <section id="news">
+    <div class="section-head reveal">
+      <span class="eyebrow">Recent</span>
+      <h2>News &amp; <span class="italic">updates</span></h2>
+      <p>Latest papers, milestones, and what I'm currently working on.</p>
+    </div>
+
+    <div class="news-list">
+      <article class="news-item reveal">
+        <div class="news-date">
+          <span class="news-month">Jun</span>
+          <span class="news-year">2026</span>
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Submission · EMNLP 2026</div>
+          <h3>SPOKE submitted to EMNLP 2026</h3>
+          <p>Structured Plutchik Opposition and Kinship Embeddings for Geometrically Grounded Affective Attention — under review at EMNLP 2026.</p>
+        </div>
+      </article>
+
+      <article class="news-item reveal">
+        <div class="news-date">
+          <span class="news-month">Mar</span>
+          <span class="news-year">2026</span>
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Publication · ICLR 2026 Workshop</div>
+          <h3>SHAPE accepted to ICLR 2026 Workshop</h3>
+          <p>Second-order optimization methods to accelerate convergence in high-dimensional model scaling and post-training alignment.</p>
+        </div>
+      </article>
+
+      <article class="news-item reveal">
+        <div class="news-date">
+          <span class="news-month">Mar</span>
+          <span class="news-year">2026</span>
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Publication · ICLR 2026 Workshop</div>
+          <h3>Diffusion Reasoning for Formal Logic accepted</h3>
+          <p>Using diffusion models to enforce deductive consistency in Large Language Models for autonomous reasoning tasks.</p>
+        </div>
+      </article>
+
+      <article class="news-item reveal">
+        <div class="news-date">
+          <span class="news-month">Feb</span>
+          <span class="news-year">2026</span>
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Manuscript</div>
+          <h3>SPOKE — first-author manuscript completed</h3>
+          <p>A geometric framework encoding Plutchik's wheel of emotions into transformer representations, recovering near-perfect emotional structure on multiple affective NLP benchmarks.</p>
+        </div>
+      </article>
+
+      <article class="news-item reveal">
+        <div class="news-date">
+          <span class="news-month">Jan</span>
+          <span class="news-year">2024</span>
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Research</div>
+          <h3>Joined Advancements in XAI Lab</h3>
+          <p>Research Assistant with Dr. Jing Ma at Case Western Reserve — working on Counterfactual Explanation methods for GNNs and DNNs, plus causal reasoning for healthcare LLMs.</p>
+        </div>
+      </article>
+
+      <article class="news-item reveal">
+        <div class="news-date">
+          <span class="news-month">Aug</span>
+          <span class="news-year">2023</span>
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Milestone</div>
+          <h3>Began PhD at Case Western Reserve</h3>
+          <p>MS &amp; PhD in Computer Science &amp; Engineering, AI track. Specializing in Machine Learning, Deep Learning, and Trustworthy AI.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ CV ============ -->
+  <section id="cv">
+    <div class="section-head reveal">
+      <span class="eyebrow">Curriculum Vitae</span>
+      <h2>One-page <span class="italic">CV</span></h2>
+      <p>A condensed view of everything above — ready to print or save as PDF.</p>
+    </div>
+
+    <div class="cv-actions reveal">
+      <a href="./Ritika_Lamba_CV.pdf" class="btn btn-primary" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV (PDF)
+      </a>
+      <button type="button" class="btn btn-ghost" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print this page
+      </button>
+    </div>
+
+    <article class="cv-card reveal">
+      <!-- Header -->
+      <header class="cv-header">
+        <div>
+          <div class="cv-name">Ritika Lamba</div>
+          <div class="cv-title">PhD Student · Autonomous Systems · Computer Vision · Trustworthy AI</div>
+        </div>
+        <div class="cv-contact-list">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Cleveland, Ohio</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>rxl895@case.edu</span>
+          <span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V10H6.67v8.34h1.67zM7.5 9.02a.97.97 0 1 0 0-1.94.97.97 0 0 0 0 1.94zM18.34 18.34V13.5c0-2.18-1.17-3.2-2.73-3.2-1.26 0-1.82.7-2.14 1.18V10h-1.7v8.34h1.7v-4.5c0-.16.01-.32.05-.43.13-.32.42-.66.92-.66.65 0 .9.5.9 1.22v4.37h2z"/></svg>linkedin.com/in/ritika-lamba</span>
+        </div>
+      </header>
+
+      <div class="cv-body">
+        <!-- LEFT COLUMN: Profile, Publications, Research, Experience, Education -->
+        <div>
+          <div class="cv-section">
+            <div class="cv-h">Summary</div>
+            <p>
+              PhD student at <strong style="color:var(--ink)">Case Western Reserve University</strong>
+              specializing in <strong style="color:var(--ink)">Autonomous Systems, Computer Vision,
+              and Trustworthy AI</strong>. Published researcher at ICLR with a proven record of
+              optimizing distributed systems by <strong style="color:var(--ink)">97.4%</strong>
+              and developing algorithms for defense applications.
+            </p>
+          </div>
+
+          <div class="cv-section">
+            <div class="cv-h">Publications &amp; Core Research</div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">SPOKE: Structured Plutchik Opposition and Kinship Embeddings</span>
+                <span class="cv-date">First Author</span>
+              </div>
+              <div class="cv-desc">
+                Geometric framework encoding Plutchik's wheel of emotions into transformer
+                representations — recovering near-perfect emotional structure while matching
+                or surpassing strong baselines on multiple affective NLP benchmarks.
+              </div>
+            </div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">Diffusion Reasoning for Formal Logic</span>
+                <span class="cv-date">First Author · ICLR 2026 Workshop</span>
+              </div>
+              <div class="cv-desc">
+                A framework using diffusion models to enforce deductive consistency in LLMs
+                for autonomous reasoning tasks.
+              </div>
+            </div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">SHAPE: Hessian Adaptive Parameter Estimation</span>
+                <span class="cv-date">First Author · ICLR 2026 Workshop</span>
+              </div>
+              <div class="cv-desc">
+                Second-order optimization methods to accelerate convergence in high-dimensional
+                model scaling and post-training alignment.
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-section">
+            <div class="cv-h">Research Experience</div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">Research Assistant · Advancements in XAI</span>
+                <span class="cv-date">Jan 2024 — Present</span>
+              </div>
+              <div class="cv-org">Case Western Reserve University · Cleveland, OH</div>
+              <div class="cv-desc">
+                Counterfactual Explanation methods to enhance transparency in GNNs and DNNs.
+                Collaborating with Dr. Jing Ma on causal reasoning for healthcare and
+                region-specific LLM modeling.
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-section">
+            <div class="cv-h">Industry Experience</div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">Software Developer · Distributed Systems</span>
+                <span class="cv-date">Dec 2021 — May 2023</span>
+              </div>
+              <div class="cv-org">Volkswagen IT Services · Remote</div>
+              <div class="cv-desc">
+                Redesigned distributed processing apps using Spark/Scala — reducing execution
+                time from <strong>13h to 20m (97.4% optimization)</strong>. Built serverless
+                pipelines and CI/CD on AWS (Athena, Lambda, IaC). Improved backend efficiency
+                by 20% via modular code and query optimization.
+              </div>
+            </div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">CS Research Intern · MEITI Japan Scholar</span>
+                <span class="cv-date">May 2021 — Dec 2021</span>
+              </div>
+              <div class="cv-org">DG Takano · Tokyo, Japan</div>
+              <div class="cv-desc">
+                Data-driven models to analyze fluid dynamics and water-saving efficiency for
+                the Bubble90 series. Engineered software for real-time sensor monitoring as
+                part of DG Takano's "Design × Tech" sustainability initiative.
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-section">
+            <div class="cv-h">Education</div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">Case Western Reserve University</span>
+                <span class="cv-date">Aug 2023 — Present</span>
+              </div>
+              <div class="cv-org">MS &amp; PhD · Computer Science &amp; Engineering · Track: AI</div>
+              <div class="cv-desc">
+                Specializing in Machine Learning, Deep Learning, and Trustworthy AI.
+              </div>
+            </div>
+            <div class="cv-job">
+              <div class="cv-job-head">
+                <span class="cv-role">Chandigarh University</span>
+                <span class="cv-date">Jun 2018 — May 2022</span>
+              </div>
+              <div class="cv-org">B.Tech · Computer Science &amp; Engineering · Spec: AI &amp; ML</div>
+              <div class="cv-desc">
+                Completed specialized tracks in Artificial Intelligence and Machine Learning.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Technical Skills, Honors, Languages -->
+        <aside>
+          <div class="cv-section">
+            <div class="cv-h">Technical Skills</div>
+            <div class="cv-skill-group">
+              <div class="cv-skill-label">AI / ML</div>
+              <div class="cv-skill-tags">
+                <span class="cv-skill-tag">LLM Post-training</span>
+                <span class="cv-skill-tag">Computer Vision</span>
+                <span class="cv-skill-tag">Autonomous Systems</span>
+                <span class="cv-skill-tag">PyTorch</span>
+                <span class="cv-skill-tag">Hugging Face</span>
+                <span class="cv-skill-tag">GNNs</span>
+              </div>
+            </div>
+            <div class="cv-skill-group">
+              <div class="cv-skill-label">Cloud &amp; Systems</div>
+              <div class="cv-skill-tags">
+                <span class="cv-skill-tag">AWS (Expert)</span>
+                <span class="cv-skill-tag">Spark</span>
+                <span class="cv-skill-tag">Scala</span>
+                <span class="cv-skill-tag">Distributed Systems</span>
+                <span class="cv-skill-tag">CI/CD</span>
+                <span class="cv-skill-tag">Infrastructure as Code</span>
+              </div>
+            </div>
+            <div class="cv-skill-group">
+              <div class="cv-skill-label">Languages</div>
+              <div class="cv-skill-tags">
+                <span class="cv-skill-tag">Python</span>
+                <span class="cv-skill-tag">Java</span>
+                <span class="cv-skill-tag">Scala</span>
+                <span class="cv-skill-tag">C</span>
+                <span class="cv-skill-tag">C++</span>
+                <span class="cv-skill-tag">R</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-section">
+            <div class="cv-h">Honors &amp; Awards</div>
+            <ul class="cv-list">
+              <li>MEITI Japan Scholarship · Tokyo Research Internship (2021)</li>
+            </ul>
+          </div>
+
+          <div class="cv-section">
+            <div class="cv-h">Spoken Languages</div>
+            <ul class="cv-list">
+              <li>English · Native</li>
+              <li>Hindi · Native</li>
+              <li>Punjabi · Native</li>
+              <li>German · Limited Working</li>
+            </ul>
+          </div>
+
+          <div class="cv-section">
+            <div class="cv-h">Key Highlights</div>
+            <ul class="cv-list">
+              <li><strong style="color:var(--ink)">97.4%</strong> distributed-pipeline speedup at VW</li>
+              <li><strong style="color:var(--ink)">3</strong> first-author papers</li>
+              <li><strong style="color:var(--ink)">ICLR 2026</strong> Workshop accepted</li>
+              <li>International scholar at <strong style="color:var(--ink)">DG Takano, Tokyo</strong></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </section>
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <!-- Decorative SVG blooms floating around -->
+    <div class="contact-bloom b1" aria-hidden="true">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(30, 30)">
+          <ellipse cx="0" cy="-15" rx="6" ry="11" fill="#F4B6C2"/>
+          <ellipse cx="14" cy="-5" rx="6" ry="11" fill="#F4B6C2" transform="rotate(72)"/>
+          <ellipse cx="9" cy="13" rx="6" ry="11" fill="#F4B6C2" transform="rotate(144)"/>
+          <ellipse cx="-9" cy="13" rx="6" ry="11" fill="#F4B6C2" transform="rotate(-144)"/>
+          <ellipse cx="-14" cy="-5" rx="6" ry="11" fill="#F4B6C2" transform="rotate(-72)"/>
+          <circle cx="0" cy="0" r="6" fill="#D9B679"/>
+        </g>
+      </svg>
+    </div>
+    <div class="contact-bloom b2" aria-hidden="true">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(30, 30)">
+          <ellipse cx="0" cy="-15" rx="6" ry="11" fill="#C8B6E2"/>
+          <ellipse cx="14" cy="-5" rx="6" ry="11" fill="#C8B6E2" transform="rotate(72)"/>
+          <ellipse cx="9" cy="13" rx="6" ry="11" fill="#C8B6E2" transform="rotate(144)"/>
+          <ellipse cx="-9" cy="13" rx="6" ry="11" fill="#C8B6E2" transform="rotate(-144)"/>
+          <ellipse cx="-14" cy="-5" rx="6" ry="11" fill="#C8B6E2" transform="rotate(-72)"/>
+          <circle cx="0" cy="0" r="6" fill="#D9B679"/>
+        </g>
+      </svg>
+    </div>
+    <div class="contact-bloom b3" aria-hidden="true">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(30, 30)">
+          <ellipse cx="0" cy="-15" rx="6" ry="11" fill="#FFD4B8"/>
+          <ellipse cx="14" cy="-5" rx="6" ry="11" fill="#FFD4B8" transform="rotate(72)"/>
+          <ellipse cx="9" cy="13" rx="6" ry="11" fill="#FFD4B8" transform="rotate(144)"/>
+          <ellipse cx="-9" cy="13" rx="6" ry="11" fill="#FFD4B8" transform="rotate(-144)"/>
+          <ellipse cx="-14" cy="-5" rx="6" ry="11" fill="#FFD4B8" transform="rotate(-72)"/>
+          <circle cx="0" cy="0" r="6" fill="#D9B679"/>
+        </g>
+      </svg>
+    </div>
+    <div class="contact-bloom b4" aria-hidden="true">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(30, 30)">
+          <ellipse cx="0" cy="-12" rx="5" ry="9" fill="#F4B6C2"/>
+          <ellipse cx="11" cy="-4" rx="5" ry="9" fill="#F4B6C2" transform="rotate(72)"/>
+          <ellipse cx="7" cy="11" rx="5" ry="9" fill="#F4B6C2" transform="rotate(144)"/>
+          <ellipse cx="-7" cy="11" rx="5" ry="9" fill="#F4B6C2" transform="rotate(-144)"/>
+          <ellipse cx="-11" cy="-4" rx="5" ry="9" fill="#F4B6C2" transform="rotate(-72)"/>
+          <circle cx="0" cy="0" r="5" fill="#D9B679"/>
+        </g>
+      </svg>
+    </div>
+    <div class="contact-bloom b5" aria-hidden="true">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(30, 30)">
+          <ellipse cx="0" cy="-12" rx="5" ry="9" fill="#C8B6E2"/>
+          <ellipse cx="11" cy="-4" rx="5" ry="9" fill="#C8B6E2" transform="rotate(72)"/>
+          <ellipse cx="7" cy="11" rx="5" ry="9" fill="#C8B6E2" transform="rotate(144)"/>
+          <ellipse cx="-7" cy="11" rx="5" ry="9" fill="#C8B6E2" transform="rotate(-144)"/>
+          <ellipse cx="-11" cy="-4" rx="5" ry="9" fill="#C8B6E2" transform="rotate(-72)"/>
+          <circle cx="0" cy="0" r="5" fill="#D9B679"/>
+        </g>
+      </svg>
+    </div>
+    <span class="contact-sparkle sp1" aria-hidden="true">✦</span>
+    <span class="contact-sparkle sp2" aria-hidden="true">✿</span>
+    <span class="contact-sparkle sp3" aria-hidden="true">✦</span>
+    <span class="contact-sparkle sp4" aria-hidden="true">♡</span>
+
+    <div class="reveal">
+      <span class="eyebrow" style="justify-content: center;">Contact</span>
+      <h2>Let's <span class="italic">connect</span></h2>
+      <p class="sub">
+        Research collaboration, AI chat over coffee, or just a hello — pick whichever feels easiest.
+        I usually reply within a day.
+      </p>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" novalidate>
+      <div class="cf-head">
+        <div class="cf-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cf-title">Write me a quick message</div>
+          <div class="cf-sub">Fill it in below — sends straight to my inbox.</div>
+        </div>
+      </div>
+
+      <div class="cf-row">
+        <div class="cf-field">
+          <label for="cf-name">Your name</label>
+          <input type="text" id="cf-name" name="name" placeholder="optional" autocomplete="name" />
+        </div>
+        <div class="cf-field">
+          <label for="cf-email">Your email</label>
+          <input type="email" id="cf-email" name="email" placeholder="so I can reply" autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="cf-field">
+        <label for="cf-subject">Subject <span class="req">*</span></label>
+        <input type="text" id="cf-subject" name="subject" placeholder="What's this about?" required />
+      </div>
+
+      <div class="cf-field">
+        <label for="cf-message">Message <span class="req">*</span></label>
+        <textarea id="cf-message" name="message" rows="6" placeholder="Tell me anything — collaboration, a question, or just a hi!" required></textarea>
+      </div>
+
+      <div class="cf-foot">
+        <span class="cf-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Opens in your email app — review &amp; hit Send.
+        </span>
+        <button type="submit" class="cf-submit">
+          Send message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cf-status ok" id="cfStatus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="cfStatusText">Your email app should have opened. Review and hit send!</span>
+      </div>
+    </form>
+
+    <p class="contact-tagline reveal">
+      <span class="ct-dash"></span>
+      or give Pebble a wave — she lives in the corner and loves visitors
+      <span class="ct-dash"></span>
+    </p>
+
+    <!-- Animated dino playground — reacts when visitors feed / play / pet -->
+    <div class="dino-playground" aria-hidden="true">
+      <span class="dino-hint">say hi to her</span>
+      <div class="dino-grass-line"></div>
+      <div class="dino-fx" id="dinoFx"></div>
+      <div class="dino-wanderer">
+        <div class="dino-bobber">
+          <svg id="footerDino" class="footer-dino" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg"
+               fill="none" stroke="#1F1F1F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+
+            <!-- ============ TREE BRANCH ============ -->
+            <g class="dino-shadow-wrap">
+              <path d="M 12 248 Q 60 244 110 246 Q 180 248 228 244"
+                    stroke="#6B5436" stroke-width="14"/>
+              <path d="M 18 244 Q 70 240 120 242 Q 180 244 222 240"
+                    stroke="#8B6F4E" stroke-width="3"/>
+              <path d="M 210 242 Q 222 232 232 240 Q 222 248 210 242 Z"
+                    fill="#B5C5AC" stroke="#1F1F1F" stroke-width="1.8"/>
+              <path d="M 218 242 L 226 238" stroke-width="1"/>
+              <circle cx="22" cy="248" r="2.5" fill="#6B5436" stroke="none"/>
+            </g>
+
+            <!-- ============ BODY GROUP (breathes) ============ -->
+            <g class="dino-body-group">
+              <!-- Body + head silhouette as one shape -->
+              <path d="M 120 36 L 80 60 L 68 130 Q 58 200 120 222 Q 182 200 172 130 L 160 60 Z"
+                    fill="#FFFFFF"/>
+              <!-- Chest V-feather chevrons -->
+              <path d="M 88  172 L 120 192 L 152 172" stroke-width="2"/>
+              <path d="M 96  196 L 120 210 L 144 196" stroke-width="2"/>
+            </g>
+
+            <!-- Talons gripping the branch -->
+            <g>
+              <line x1="105" y1="222" x2="105" y2="244" stroke-width="2.6"/>
+              <line x1="135" y1="222" x2="135" y2="244" stroke-width="2.6"/>
+              <path d="M 99  244 Q 99  254 92  252" stroke-width="2.2"/>
+              <path d="M 105 244 Q 105 256 105 257" stroke-width="2.2"/>
+              <path d="M 111 244 Q 111 254 118 252" stroke-width="2.2"/>
+              <path d="M 129 244 Q 129 254 122 252" stroke-width="2.2"/>
+              <path d="M 135 244 Q 135 256 135 257" stroke-width="2.2"/>
+              <path d="M 141 244 Q 141 254 148 252" stroke-width="2.2"/>
+            </g>
+
+            <!-- ============ HEAD GROUP (subtle tilt + petting cuddle) ============ -->
+            <g class="dino-head-group">
+              <!-- Ear tufts -->
+              <path d="M 80 60  L 68 26 L 94 50 Z" fill="#FFFFFF"/>
+              <path d="M 160 60 L 172 26 L 146 50 Z" fill="#FFFFFF"/>
+
+              <!-- Facial disc rings -->
+              <circle cx="95"  cy="100" r="24" fill="#FFFFFF"/>
+              <circle cx="145" cy="100" r="24" fill="#FFFFFF"/>
+
+              <!-- Eyes (blinks via class dino-eye) -->
+              <g class="dino-eye">
+                <circle cx="95"  cy="100" r="14" fill="#1F1F1F" stroke="none"/>
+                <circle cx="145" cy="100" r="14" fill="#1F1F1F" stroke="none"/>
+                <circle cx="99"  cy="96" r="3.5" fill="#B88E3C" stroke="none"/>
+                <circle cx="149" cy="96" r="3.5" fill="#B88E3C" stroke="none"/>
+                <circle cx="92"  cy="106" r="1.4" fill="#FFFFFF" stroke="none"/>
+                <circle cx="142" cy="106" r="1.4" fill="#FFFFFF" stroke="none"/>
+              </g>
+
+              <!-- Beak closed (default) -->
+              <path class="dino-mouth-closed" d="M 120 122 L 110 142 L 120 152 L 130 142 Z"
+                    fill="#B88E3C" stroke="#1F1F1F" stroke-width="2"/>
+              <!-- Beak open (visible while feeding) -->
+              <path class="dino-mouth-open" d="M 120 122 L 102 150 L 120 162 L 138 150 Z"
+                    fill="#B88E3C" stroke="#1F1F1F" stroke-width="2"/>
+
+              <!-- Cheek blush (only on pet) -->
+              <ellipse class="dino-blush" cx="70"  cy="120" rx="6" ry="3.5" fill="#FFB5C5" stroke="none"/>
+              <ellipse class="dino-blush" cx="170" cy="120" rx="6" ry="3.5" fill="#FFB5C5" stroke="none"/>
+
+              <!-- Floating gold heart (only on pet) -->
+              <path class="dino-heart" d="M 120 8 C 116 2 106 5 110 14 C 112 18 120 22 120 22 C 120 22 128 18 130 14 C 134 5 124 2 120 8 Z"
+                    fill="#B88E3C" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Made with <span class="heart">♥</span> in Cleveland, Ohio · by Ritika · © <span id="year"></span></p>
+    </footer>
+  </section>
+
+  <!-- ============ SIDE WEB PET WIDGET ============ -->
+  <aside class="pet-widget" id="petWidget" aria-label="Virtual dino pet">
+    <button class="pet-bubble" id="petBubble" aria-label="Open your dino pet" type="button">
+      <img class="pet-bubble-img" id="petBubbleImg"
+           src="./dino.svg"
+           alt="" />
+      <span class="pet-notif" id="petNotif" hidden>!</span>
+    </button>
+
+    <div class="pet-card" id="petCard" hidden>
+      <header class="pet-header">
+        <div class="pet-name-row">
+          <h3 class="pet-name" id="petName" title="Click to rename">Lambasaur</h3>
+          <button class="pet-edit-name" id="petEditBtn" title="Rename" type="button">✏️</button>
+        </div>
+        <button class="pet-collapse" id="petCollapse" aria-label="Close" type="button">×</button>
+      </header>
+
+      <div class="pet-stage" id="petStage">
+        <img class="pet-img" id="petImg"
+             src="./dino.svg"
+             alt="" />
+        <div class="pet-status" id="petStatus">feeling good</div>
+      </div>
+
+      <div class="pet-stats">
+        <div class="pet-stat">
+          <span class="pet-stat-icon">🍰</span>
+          <div class="pet-bar"><div class="pet-bar-fill" id="hungerBar"></div></div>
+          <span class="pet-stat-val" id="hungerVal">80</span>
+        </div>
+        <div class="pet-stat">
+          <span class="pet-stat-icon">💖</span>
+          <div class="pet-bar"><div class="pet-bar-fill" id="happyBar"></div></div>
+          <span class="pet-stat-val" id="happyVal">80</span>
+        </div>
+      </div>
+
+      <div class="pet-actions">
+        <button class="pet-btn" data-action="feed" type="button"
+                title="Feed Pebble — open my research publications">
+          <span class="ico">📚</span>
+          Feed
+        </button>
+        <button class="pet-btn" data-action="play" type="button"
+                title="Play with Pebble — try my interactive demos">
+          <span class="ico">🎾</span>
+          Play
+        </button>
+        <button class="pet-btn" data-action="pet" type="button"
+                title="Give Pebble a pet — drop a line to my inbox">
+          <span class="ico">💝</span>
+          Pet
+        </button>
+      </div>
+
+      <footer class="pet-foot">
+        <span class="pet-level">Lv. <strong id="petLevel">1</strong></span>
+        <div class="pet-xp-bar"><div class="pet-xp-fill" id="xpBar"></div></div>
+        <button class="pet-reset" id="petReset" title="Reset pet" type="button">↺</button>
+      </footer>
+    </div>
+  </aside>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ============================================================
+       SIDE WEB PET — persistent virtual dinosaur
+       ============================================================ */
+    (function dinoPet() {
+      const els = {
+        widget: document.getElementById('petWidget'),
+        bubble: document.getElementById('petBubble'),
+        card:   document.getElementById('petCard'),
+        close:  document.getElementById('petCollapse'),
+        name:   document.getElementById('petName'),
+        edit:   document.getElementById('petEditBtn'),
+        img:    document.getElementById('petImg'),
+        stage:  document.getElementById('petStage'),
+        status: document.getElementById('petStatus'),
+        hungerBar: document.getElementById('hungerBar'),
+        happyBar:  document.getElementById('happyBar'),
+        hungerVal: document.getElementById('hungerVal'),
+        happyVal:  document.getElementById('happyVal'),
+        level: document.getElementById('petLevel'),
+        xpBar: document.getElementById('xpBar'),
+        reset: document.getElementById('petReset'),
+        notif: document.getElementById('petNotif'),
+        actions: document.querySelectorAll('.pet-btn[data-action]'),
+      };
+      if (!els.widget) return;
+
+      const STORAGE_KEY = 'rritika-dino-pet';
+      const NAMES = ['Lambasaur', 'Rosie', 'Mochi', 'Pebble', 'Petal', 'Bonbon', 'Coco', 'Sprinkle', 'Cookie', 'Daisy'];
+
+      function defaultState() {
+        return {
+          name:  NAMES[Math.floor(Math.random() * NAMES.length)],
+          hunger: 80,
+          happiness: 80,
+          xp: 0,
+          level: 1,
+          created: Date.now(),
+          lastSeen: Date.now(),
+          lastFed: 0,
+          lastPlayed: 0,
+          lastPet: 0,
+          totalFed: 0,
+          totalPlayed: 0,
+          totalPet: 0,
+        };
+      }
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const data = JSON.parse(raw);
+          // Time decay since last visit (slow — caps at 24h of decay)
+          const now = Date.now();
+          const minutes = Math.min(1440, Math.floor((now - data.lastSeen) / 60000));
+          data.hunger     = Math.max(0, data.hunger     - minutes * 0.35);
+          data.happiness  = Math.max(0, data.happiness  - minutes * 0.22);
+          data.lastSeen   = now;
+          return Object.assign(defaultState(), data);
+        } catch (e) { return defaultState(); }
+      }
+
+      function save() {
+        state.lastSeen = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      let state = load();
+
+      // ===== Action handlers =====
+      // Each action triggers the pet animation + stat update, then navigates
+      // the page to the matching academic section (publications / demos / contact).
+      function scrollToSection(id, delay = 650) {
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, delay);
+      }
+
+      function feed() {
+        const now = Date.now();
+        if (now - state.lastFed < 800) return;
+        state.lastFed = now;
+        state.hunger    = Math.min(100, state.hunger    + 28);
+        state.happiness = Math.min(100, state.happiness + 6);
+        state.xp += 10;
+        state.totalFed++;
+        animate('eating');
+        message(pick(['feed me research! 📚', 'off to my papers →', 'reading time!', 'so much knowledge ✨', 'yum, ICLR! 📚']));
+        burst(['📚', '📄', '✨', '🔬', '🧠']);
+        levelCheck();
+        save();
+        render();
+        scrollToSection('publications');
+      }
+      function play() {
+        const now = Date.now();
+        if (now - state.lastPlayed < 800) return;
+        state.lastPlayed = now;
+        state.happiness = Math.min(100, state.happiness + 32);
+        state.hunger    = Math.max(0,   state.hunger    - 6);
+        state.xp += 15;
+        state.totalPlayed++;
+        animate('playing');
+        message(pick(['let\'s play with demos! 🎾', 'try the wheel! →', 'demo time!', 'come play! ⭐', 'interactive fun!']));
+        burst(['🎾', '⭐', '✨', '💫', '🎮']);
+        levelCheck();
+        save();
+        render();
+        scrollToSection('demos');
+      }
+      function petAction() {
+        const now = Date.now();
+        if (now - state.lastPet < 800) return;
+        state.lastPet = now;
+        state.happiness = Math.min(100, state.happiness + 16);
+        state.xp += 5;
+        state.totalPet++;
+        animate('petting');
+        message(pick(['drop me a line! 💌', 'say hi ♡', 'pet me at the inbox →', 'thank you ♡', 'message time!']));
+        burst(['💌', '✉️', '💖', '✨', '💗']);
+        levelCheck();
+        save();
+        render();
+        scrollToSection('contact');
+      }
+
+      function levelCheck() {
+        const needed = state.level * 50;
+        if (state.xp >= needed) {
+          state.level++;
+          state.xp -= needed;
+          setTimeout(() => message(`Level up! 🌟 Lv. ${state.level}`, 3000), 400);
+          burst(['🌟', '✨', '⭐', '💫', '🎉']);
+        }
+      }
+
+      function animate(cls) {
+        els.img.classList.remove('eating', 'playing', 'petting');
+        void els.img.offsetWidth;  // restart animation
+        els.img.classList.add(cls);
+        setTimeout(() => els.img.classList.remove(cls), 850);
+
+        // Also animate the big footer dino with corresponding class
+        const fd = document.getElementById('footerDino');
+        if (fd) {
+          const fdCls = cls === 'eating' ? 'feeding'
+                      : cls === 'playing' ? 'playing'
+                      : cls === 'petting' ? 'petting' : '';
+          fd.classList.remove('feeding', 'playing', 'petting');
+          void fd.offsetWidth;
+          if (fdCls) fd.classList.add(fdCls);
+          setTimeout(() => fd.classList.remove(fdCls), 900);
+        }
+      }
+
+      function message(text, dur = 2200) {
+        const existing = els.stage.querySelectorAll('.pet-msg');
+        existing.forEach(m => m.remove());
+        const msg = document.createElement('div');
+        msg.className = 'pet-msg';
+        msg.textContent = text;
+        els.stage.appendChild(msg);
+        setTimeout(() => msg.remove(), dur);
+      }
+
+      function burst(emojis) {
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            const s = document.createElement('span');
+            s.className = 'pet-sparkle-fx';
+            s.textContent = emojis[i % emojis.length];
+            s.style.left = (15 + Math.random() * 70) + '%';
+            s.style.top  = (35 + Math.random() * 30) + '%';
+            els.stage.appendChild(s);
+            setTimeout(() => s.remove(), 1100);
+          }, i * 70);
+        }
+        // Also pop emojis above the footer dino
+        const fx = document.getElementById('dinoFx');
+        const fd = document.getElementById('footerDino');
+        if (!fx || !fd) return;
+        const dinoBox = fd.getBoundingClientRect();
+        const stageBox = fx.getBoundingClientRect();
+        const cx = dinoBox.left + dinoBox.width / 2 - stageBox.left;
+        const baseY = dinoBox.top - stageBox.top + 30;
+        for (let i = 0; i < 7; i++) {
+          setTimeout(() => {
+            const e = document.createElement('span');
+            e.className = 'dino-fx-pop';
+            e.textContent = emojis[i % emojis.length];
+            e.style.left = (cx - 50 + Math.random() * 100) + 'px';
+            e.style.top  = (baseY - Math.random() * 20) + 'px';
+            fx.appendChild(e);
+            setTimeout(() => e.remove(), 1500);
+          }, i * 80);
+        }
+      }
+
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+      // ===== Name editing =====
+      function editName() {
+        const newName = window.prompt('What\'s your dino\'s name?', state.name);
+        if (newName && newName.trim()) {
+          state.name = newName.trim().slice(0, 24);
+          save();
+          render();
+          message(`I'm ${state.name}! ♡`);
+        }
+      }
+
+      // ===== Reset =====
+      function reset() {
+        if (window.confirm('Reset your dino? You\'ll start fresh with a new pet.')) {
+          state = defaultState();
+          save();
+          render();
+          message('hi! I\'m new here ♡', 3000);
+        }
+      }
+
+      // ===== Render =====
+      function render() {
+        els.name.textContent = state.name;
+        els.level.textContent = state.level;
+        els.hungerBar.style.width = state.hunger + '%';
+        els.happyBar.style.width  = state.happiness + '%';
+        els.hungerVal.textContent = Math.round(state.hunger);
+        els.happyVal.textContent  = Math.round(state.happiness);
+        const xpNeeded = state.level * 50;
+        els.xpBar.style.width = Math.min(100, (state.xp / xpNeeded) * 100) + '%';
+
+        // Status mood
+        let status;
+        const sad = state.hunger < 20 || state.happiness < 20;
+        if (sad) status = 'I need love...';
+        else if (state.hunger < 40)    status = 'getting hungry';
+        else if (state.happiness < 40) status = 'a bit bored';
+        else if (state.hunger > 80 && state.happiness > 80) status = 'super happy ✨';
+        else status = 'feeling good';
+        els.status.textContent = status;
+        els.img.classList.toggle('sad', sad);
+
+        // Notification badge when collapsed and hungry
+        if (els.card.hidden && sad) {
+          els.notif.hidden = false;
+          els.notif.textContent = '!';
+        } else if (els.card.hidden && state.hunger < 40) {
+          els.notif.hidden = false;
+          els.notif.textContent = '!';
+        } else {
+          els.notif.hidden = true;
+        }
+      }
+
+      // ===== Open / close =====
+      function expand() {
+        els.card.hidden = false;
+        els.notif.hidden = true;
+      }
+      function collapse() {
+        els.card.hidden = true;
+        render(); // re-evaluate notif badge
+      }
+
+      // ===== Events =====
+      els.bubble.addEventListener('click', () => els.card.hidden ? expand() : collapse());
+      els.close.addEventListener('click', (e) => { e.stopPropagation(); collapse(); });
+      els.name.addEventListener('click', editName);
+      els.edit.addEventListener('click', (e) => { e.stopPropagation(); editName(); });
+      els.reset.addEventListener('click', (e) => { e.stopPropagation(); reset(); });
+      els.actions.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const a = btn.dataset.action;
+          if (a === 'feed') feed();
+          else if (a === 'play') play();
+          else if (a === 'pet')  petAction();
+        });
+      });
+
+      // ===== Time-based decay (every 30s decreases stats slowly) =====
+      setInterval(() => {
+        state.hunger    = Math.max(0, state.hunger    - 0.25);
+        state.happiness = Math.max(0, state.happiness - 0.15);
+        save();
+        render();
+      }, 30000);
+
+      // Random idle messages while card is open
+      setInterval(() => {
+        if (els.card.hidden) return;
+        if (Math.random() > 0.35) return;
+        const idle = [
+          `${state.name} loves you! 💕`,
+          'rawr! ♡',
+          'munch munch...',
+          'zZz...',
+          `Lv. ${state.level} & happy ✨`,
+          '(◕‿◕)',
+          'pet me?',
+        ];
+        message(pick(idle), 2000);
+      }, 18000);
+
+      // Friendly welcome on first load
+      if (Date.now() - state.created < 60000) {
+        setTimeout(() => {
+          expand();
+          message(`hi! I'm ${state.name} ♡`, 3500);
+        }, 1500);
+      }
+
+      render();
+    })();
+
+    /* ============================================================
+       LEGACY game (no longer used)
+       ============================================================ */
+    (function dinoGame_unused() {
+      return;
+      const canvas = document.getElementById('dino-canvas');
+      const overlay = document.getElementById('game-overlay');
+      const startBtn = document.getElementById('game-start');
+      const scoreEl = document.getElementById('game-score');
+      const bestEl = document.getElementById('game-best');
+      const wrap = document.getElementById('game-wrap');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const GROUND_Y = H - 60;
+
+      // ---------- Palette ----------
+      const COLOR = {
+        sky_top:    '#FFFFFF',
+        sky_bot:    '#FCF7F4',
+        ground:     '#8B6F8E',
+        groundDots: '#C8B6E2',
+        dinoBody:   '#F8A8C0',
+        dinoBelly:  '#FFE6EF',
+        dinoDark:   '#E586B0',
+        dinoEye:    '#2D2A32',
+        iris:       '#8B6F8E',
+        cheek:      '#FF7AA0',
+        cloud:      'rgba(200, 182, 226, 0.55)',
+        sparkle:    '#D9B679',
+        tongue:     '#FF6B8A',
+      };
+
+      // ---------- Game state ----------
+      let state = 'idle'; // idle | playing
+      let score = 0;
+      let best = parseInt(localStorage.getItem('rritika-dino-best') || '0', 10);
+      bestEl.textContent = best;
+
+      const BASE_SPEED = 280;
+      const MAX_SPEED  = 600;
+
+      const player = {
+        x: 220,
+        y: GROUND_Y,
+        legPhase: 0,
+        blinkTimer: 0,
+        eyeClosed: false,
+        mouthOpen: 0,    // 0..1
+        mouthTimer: 0,
+        bouncePhase: 0,
+        happyTimer: 0,   // briefly bigger after eating
+      };
+
+      // Food items dino eats
+      const FOOD_TYPES = ['cupcake', 'donut', 'strawberry', 'cookie', 'heart', 'star'];
+      const FOOD_WEIGHTS = [25, 22, 22, 18, 9, 4];
+      const FOOD_POINTS = {
+        cupcake: 5, donut: 8, strawberry: 6, cookie: 7, heart: 25, star: 50
+      };
+
+      let foods = [];        // { x, y, type, bob, eaten }
+      let clouds = [];       // { x, y, r, vx }
+      let sparkles = [];     // { x, y, life, color }
+      let floatScores = [];  // { x, y, text, life, color }
+      let speed = BASE_SPEED;
+      let nextSpawn = 0;
+      let lastTime = 0;
+      let runTime = 0;
+      let groundOffset = 0;
+
+      function spawnCloud(initial = false) {
+        clouds.push({
+          x: initial ? Math.random() * W : W + 40,
+          y: 40 + Math.random() * (GROUND_Y - 120),
+          r: 26 + Math.random() * 24,
+          vx: 25 + Math.random() * 35,
+          puff: Math.random(),
+        });
+      }
+      for (let i = 0; i < 5; i++) spawnCloud(true);
+
+      function reset() {
+        score = 0;
+        speed = BASE_SPEED;
+        foods = [];
+        sparkles = [];
+        floatScores = [];
+        nextSpawn = 250;
+        runTime = 0;
+        scoreEl.textContent = '0';
+      }
+
+      function start() {
+        // Save high score if previous run scored
+        if (score > best) {
+          best = score;
+          localStorage.setItem('rritika-dino-best', String(best));
+          bestEl.textContent = best;
+        }
+        reset();
+        state = 'playing';
+        overlay.classList.add('is-hidden');
+        wrap.focus();
+        lastTime = performance.now();
+      }
+
+      function happyChomp() {
+        if (state === 'idle') { start(); return; }
+        // Visual feedback chomp
+        player.mouthOpen = 1;
+        player.mouthTimer = 0;
+        player.happyTimer = 0.4;
+        // Look for any food close enough to chomp early (bonus)
+        const mouthX = player.x + 30, mouthY = player.y - 84;
+        for (const f of foods) {
+          if (f.eaten) continue;
+          const dx = f.x - mouthX, dy = f.y - mouthY;
+          if (Math.sqrt(dx*dx + dy*dy) < 110) {
+            eatFood(f, 2);  // 2x bonus for active chomp
+          }
+        }
+        // Always sprinkle some sparkles for fun
+        for (let i = 0; i < 6; i++) {
+          sparkles.push({
+            x: mouthX + (Math.random() - 0.5) * 40,
+            y: mouthY + (Math.random() - 0.5) * 30,
+            life: 1,
+            color: COLOR.cheek,
+          });
+        }
+      }
+
+      function eatFood(f, multiplier = 1) {
+        if (f.eaten) return;
+        f.eaten = true;
+        const pts = (FOOD_POINTS[f.type] || 5) * multiplier;
+        score += pts;
+        scoreEl.textContent = score;
+        player.mouthOpen = 1;
+        player.mouthTimer = 0;
+        player.happyTimer = 0.35;
+        floatScores.push({
+          x: f.x, y: f.y - 10,
+          text: '+' + pts,
+          life: 1,
+          color: f.type === 'star' ? '#D9B679' : (f.type === 'heart' ? '#E84A78' : '#8B6F8E'),
+        });
+        for (let i = 0; i < 8; i++) {
+          sparkles.push({
+            x: f.x + (Math.random() - 0.5) * 30,
+            y: f.y + (Math.random() - 0.5) * 24,
+            life: 0.8 + Math.random() * 0.4,
+            color: ['#F49AAE', '#FFD93D', '#C8B6E2', '#FFFFFF'][i % 4],
+          });
+        }
+      }
+
+      // ---------- Input ----------
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'Enter') {
+          const rect = wrap.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight && rect.bottom > 0;
+          if (!inView) return;
+          e.preventDefault();
+          happyChomp();
+        }
+      });
+      wrap.addEventListener('click', happyChomp);
+      wrap.addEventListener('touchstart', (e) => { e.preventDefault(); happyChomp(); }, { passive: false });
+      startBtn.addEventListener('click', (e) => { e.stopPropagation(); start(); });
+
+      // ---------- Drawing ----------
+      function drawSky() {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, COLOR.sky_top);
+        g.addColorStop(1, COLOR.sky_bot);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      function drawClouds() {
+        ctx.fillStyle = COLOR.cloud;
+        for (const c of clouds) {
+          ctx.beginPath();
+          ctx.arc(c.x,          c.y,        c.r,        0, Math.PI * 2);
+          ctx.arc(c.x + c.r,    c.y - c.r/3, c.r * 0.8, 0, Math.PI * 2);
+          ctx.arc(c.x - c.r,    c.y - c.r/4, c.r * 0.75,0, Math.PI * 2);
+          ctx.arc(c.x + c.r/2,  c.y + c.r/4, c.r * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawGround() {
+        ctx.strokeStyle = COLOR.ground;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, GROUND_Y + 8);
+        ctx.lineTo(W, GROUND_Y + 8);
+        ctx.stroke();
+        // dotted ground texture
+        ctx.fillStyle = COLOR.groundDots;
+        const offset = groundOffset % 80;
+        for (let x = -offset; x < W; x += 80) {
+          ctx.beginPath();
+          ctx.arc(x + 10,  GROUND_Y + 24, 3, 0, Math.PI * 2);
+          ctx.arc(x + 36,  GROUND_Y + 32, 2, 0, Math.PI * 2);
+          ctx.arc(x + 60,  GROUND_Y + 26, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // little grass tufts
+        ctx.fillStyle = '#B8C9A8';
+        for (let x = -offset; x < W; x += 80) {
+          ctx.beginPath();
+          ctx.moveTo(x + 70, GROUND_Y + 8);
+          ctx.lineTo(x + 73, GROUND_Y - 2);
+          ctx.lineTo(x + 76, GROUND_Y + 8);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      function drawDino(x, baseY) {
+        // CHIBI CARTOON DINO — huge head, tiny body, sparkly eyes
+        const phase = player.legPhase;
+        const happy = player.happyTimer > 0 ? 1.07 : 1;  // briefly bigger when eating
+        const bounce = Math.sin(phase * 0.5) * 1.5;
+        ctx.save();
+        // Scale up overall ~1.5x to fill the canvas more cutely
+        ctx.translate(x + 30, baseY);
+        ctx.scale(1.5 * happy, 1.5 * happy);
+        ctx.translate(-x - 30, -baseY);
+
+        // ===== 1. Curly tail (small spiral, behind) =====
+        ctx.fillStyle = COLOR.dinoBody;
+        ctx.beginPath();
+        ctx.moveTo(x + 5, baseY - 35);
+        ctx.bezierCurveTo(x - 15, baseY - 32, x - 22, baseY - 50, x - 8, baseY - 55);
+        ctx.bezierCurveTo(x - 2, baseY - 50, x + 6, baseY - 42, x + 5, baseY - 35);
+        ctx.fill();
+        // Tail tip blush
+        ctx.fillStyle = COLOR.cheek;
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath();
+        ctx.arc(x - 10, baseY - 52, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // ===== 2. Tiny body (egg) =====
+        ctx.fillStyle = COLOR.dinoBody;
+        ctx.beginPath();
+        ctx.ellipse(x + 24, baseY - 28 + bounce, 22, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Belly
+        ctx.fillStyle = COLOR.dinoBelly;
+        ctx.beginPath();
+        ctx.ellipse(x + 24, baseY - 24 + bounce, 16, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // ===== 3. Stubby legs (with bounce) =====
+        const leg1Lift = Math.max(0, Math.sin(phase) * 5);
+        const leg2Lift = Math.max(0, Math.sin(phase + Math.PI) * 5);
+        ctx.fillStyle = COLOR.dinoBody;
+        roundedRect(x + 12, baseY - 14, 11, 14 - leg2Lift, 5);
+        ctx.fill();
+        roundedRect(x + 30, baseY - 14, 11, 14 - leg1Lift, 5);
+        ctx.fill();
+        // Feet
+        ctx.fillStyle = COLOR.dinoDark;
+        ctx.beginPath();
+        ctx.ellipse(x + 17.5, baseY - leg2Lift, 8, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(x + 35.5, baseY - leg1Lift, 8, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Tiny toe dots
+        ctx.fillStyle = COLOR.dinoEye;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.arc(x + 13.5 + i * 2.5, baseY + 1 - leg2Lift, 0.7, 0, Math.PI * 2);
+          ctx.arc(x + 31.5 + i * 2.5, baseY + 1 - leg1Lift, 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // ===== 4. Little waving arm (front) =====
+        const armWave = Math.sin(phase * 0.7) * 4;
+        ctx.fillStyle = COLOR.dinoBody;
+        ctx.beginPath();
+        ctx.ellipse(x + 42, baseY - 32 + bounce + armWave, 5, 8, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        // tiny finger dot
+        ctx.fillStyle = COLOR.dinoEye;
+        ctx.beginPath();
+        ctx.arc(x + 45, baseY - 26 + bounce + armWave, 0.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // ===== 5. HUGE HEAD (cartoon chibi) =====
+        const headCX = x + 30, headCY = baseY - 72 + bounce;
+        ctx.fillStyle = COLOR.dinoBody;
+        ctx.beginPath();
+        ctx.ellipse(headCX, headCY, 36, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // head highlight (top)
+        ctx.fillStyle = '#FFFFFF';
+        ctx.globalAlpha = 0.3;
+        ctx.beginPath();
+        ctx.ellipse(headCX - 8, headCY - 22, 12, 6, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // ===== 6. Cute back bumps on head (mini spikes) =====
+        ctx.fillStyle = COLOR.dinoDark;
+        for (let i = 0; i < 3; i++) {
+          const sa = Math.PI + 0.5 + i * 0.35;
+          const sx = headCX + Math.cos(sa) * 34;
+          const sy = headCY + Math.sin(sa) * 32;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // ===== 7. Hair tuft on top =====
+        ctx.fillStyle = COLOR.dinoDark;
+        ctx.strokeStyle = COLOR.dinoDark;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i++) {
+          const a = -Math.PI / 2 + (i - 1) * 0.25;
+          const hx = headCX + Math.cos(a) * 30;
+          const hy = headCY + Math.sin(a) * 30;
+          const tx = hx + Math.cos(a) * 8;
+          const ty = hy + Math.sin(a) * 8;
+          ctx.beginPath();
+          ctx.moveTo(hx, hy);
+          ctx.quadraticCurveTo(hx + 2, hy - 4, tx, ty);
+          ctx.stroke();
+        }
+
+        // ===== 8. BIG cheek blushes =====
+        ctx.fillStyle = COLOR.cheek;
+        ctx.globalAlpha = 0.6;
+        ctx.beginPath();
+        ctx.arc(headCX - 22, headCY + 6, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(headCX + 22, headCY + 6, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // ===== 9. TWO BIG EYES (forward-facing, sparkly) =====
+        function drawEye(eyeX, eyeY, side) {
+          // side: -1 = left, 1 = right
+          if (player.eyeClosed) {
+            ctx.strokeStyle = COLOR.dinoEye;
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(eyeX, eyeY + 4, 7.5, Math.PI + 0.3, Math.PI * 2 - 0.3);
+            ctx.stroke();
+            return;
+          }
+          // White
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.ellipse(eyeX, eyeY, 9, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = COLOR.dinoEye;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          // Iris
+          ctx.fillStyle = COLOR.iris;
+          ctx.beginPath();
+          ctx.ellipse(eyeX + side * 1, eyeY + 1, 6.5, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Pupil
+          ctx.fillStyle = COLOR.dinoEye;
+          ctx.beginPath();
+          ctx.ellipse(eyeX + side * 1, eyeY + 1, 4, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // BIG SHINE
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.ellipse(eyeX + side * 3, eyeY - 2, 2.5, 3.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // small shine
+          ctx.beginPath();
+          ctx.arc(eyeX - side * 2, eyeY + 5, 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        drawEye(headCX - 13, headCY - 4, -1);
+        drawEye(headCX + 13, headCY - 4,  1);
+
+        // ===== 10. Mouth =====
+        const mouthY = headCY + 16;
+        if (player.mouthOpen > 0) {
+          // Open chomp mouth
+          ctx.fillStyle = COLOR.dinoEye;
+          ctx.beginPath();
+          ctx.ellipse(headCX, mouthY, 10, 8 * player.mouthOpen, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Tongue
+          ctx.fillStyle = COLOR.tongue;
+          ctx.beginPath();
+          ctx.ellipse(headCX, mouthY + 2, 6.5, 4 * player.mouthOpen, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Tiny teeth at top
+          ctx.fillStyle = '#FFFFFF';
+          for (let i = 0; i < 3; i++) {
+            const tx = headCX - 6 + i * 6;
+            ctx.beginPath();
+            ctx.moveTo(tx - 1.5, mouthY - 6);
+            ctx.lineTo(tx, mouthY - 2);
+            ctx.lineTo(tx + 1.5, mouthY - 6);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else {
+          // Cute smile :)
+          ctx.strokeStyle = COLOR.dinoEye;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(headCX, mouthY - 2, 7, 0.2, Math.PI - 0.2);
+          ctx.stroke();
+          // Tongue tip showing
+          ctx.fillStyle = COLOR.tongue;
+          ctx.beginPath();
+          ctx.arc(headCX, mouthY + 3, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      /* ===================== FOOD DRAWING ===================== */
+      function drawFood() {
+        for (const f of foods) {
+          if (f.eaten) continue;
+          const yOffset = Math.sin(f.bob) * 3;
+          ctx.save();
+          ctx.translate(f.x, f.y + yOffset);
+          switch (f.type) {
+            case 'cupcake':    drawCupcake();    break;
+            case 'donut':      drawDonut();      break;
+            case 'strawberry': drawStrawberry(); break;
+            case 'cookie':     drawCookie();     break;
+            case 'heart':      drawHeart();      break;
+            case 'star':       drawStar();       break;
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawCupcake() {
+        // Brown cup
+        ctx.fillStyle = '#B07B4A';
+        ctx.beginPath();
+        ctx.moveTo(-14, 4);
+        ctx.lineTo(14, 4);
+        ctx.lineTo(11, 22);
+        ctx.lineTo(-11, 22);
+        ctx.closePath();
+        ctx.fill();
+        // Cup ridges
+        ctx.strokeStyle = '#8B5C30';
+        ctx.lineWidth = 1.2;
+        for (let i = -10; i <= 10; i += 4) {
+          ctx.beginPath();
+          ctx.moveTo(i, 4);
+          ctx.lineTo(i - 1, 22);
+          ctx.stroke();
+        }
+        // Pink frosting swirl
+        ctx.fillStyle = '#F4A0BC';
+        ctx.beginPath();
+        ctx.arc(-7, -2, 9, 0, Math.PI * 2);
+        ctx.arc(7, -2, 9, 0, Math.PI * 2);
+        ctx.arc(0, -10, 9, 0, Math.PI * 2);
+        ctx.fill();
+        // highlight
+        ctx.fillStyle = '#FFE1E8';
+        ctx.beginPath();
+        ctx.arc(-3, -6, 3, 0, Math.PI * 2);
+        ctx.fill();
+        // cherry
+        ctx.fillStyle = '#E63946';
+        ctx.beginPath();
+        ctx.arc(0, -16, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(-1.5, -18, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawDonut() {
+        // Donut base
+        ctx.fillStyle = '#E8B280';
+        ctx.beginPath();
+        ctx.arc(0, 0, 17, 0, Math.PI * 2);
+        ctx.fill();
+        // Pink frosting on top
+        ctx.fillStyle = '#F4A0BC';
+        ctx.beginPath();
+        ctx.arc(0, -3, 16, Math.PI + 0.2, -0.2);
+        ctx.lineTo(15, 0);
+        ctx.arc(0, 0, 15, 0, Math.PI, true);
+        ctx.closePath();
+        ctx.fill();
+        // Hole
+        ctx.fillStyle = COLOR.sky_bot;
+        ctx.beginPath();
+        ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        // Sprinkles
+        const sprinkleColors = ['#FFD93D', '#C8B6E2', '#9BB58A', '#FFFFFF', '#FF6B8A'];
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2 + 0.4;
+          const sx = Math.cos(a) * 10;
+          const sy = Math.sin(a) * 10 - 4;
+          ctx.strokeStyle = sprinkleColors[i % 5];
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx + 3, sy + 3);
+          ctx.stroke();
+        }
+      }
+
+      function drawStrawberry() {
+        // Body
+        ctx.fillStyle = '#EE3D52';
+        ctx.beginPath();
+        ctx.moveTo(0, 16);
+        ctx.bezierCurveTo(15, 11, 15, -4, 0, -6);
+        ctx.bezierCurveTo(-15, -4, -15, 11, 0, 16);
+        ctx.fill();
+        // Seeds
+        ctx.fillStyle = '#FFE99A';
+        const seedPositions = [[-6, 0], [4, 2], [-2, 6], [6, 8], [-7, 8], [2, 12]];
+        for (const [sx, sy] of seedPositions) {
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, 1.4, 0.9, sx * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Leaves (5-pointed star shape)
+        ctx.fillStyle = '#6F9F4E';
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(-8, -3);
+        ctx.lineTo(-4, -6);
+        ctx.lineTo(0, -2);
+        ctx.lineTo(4, -6);
+        ctx.lineTo(8, -3);
+        ctx.closePath();
+        ctx.fill();
+        // shine
+        ctx.fillStyle = '#FFFFFF';
+        ctx.globalAlpha = 0.4;
+        ctx.beginPath();
+        ctx.ellipse(-4, -2, 3, 5, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      function drawCookie() {
+        // Body
+        ctx.fillStyle = '#C49B6B';
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.fill();
+        // Wavy edge
+        ctx.fillStyle = '#A87E50';
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * 14, Math.sin(a) * 14, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#C49B6B';
+        ctx.beginPath();
+        ctx.arc(0, 0, 13, 0, Math.PI * 2);
+        ctx.fill();
+        // Choc chips
+        ctx.fillStyle = '#3D2817';
+        const chips = [[-6, -3], [4, -5], [0, 4], [-3, 6], [7, 3], [-7, 2]];
+        for (const [dx, dy] of chips) {
+          ctx.beginPath();
+          ctx.arc(dx, dy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawHeart() {
+        // Pink heart
+        ctx.fillStyle = '#F0648A';
+        ctx.beginPath();
+        ctx.moveTo(0, 14);
+        ctx.bezierCurveTo(-18, 2, -18, -10, -6, -12);
+        ctx.bezierCurveTo(-2, -13, 0, -8, 0, -6);
+        ctx.bezierCurveTo(0, -8, 2, -13, 6, -12);
+        ctx.bezierCurveTo(18, -10, 18, 2, 0, 14);
+        ctx.closePath();
+        ctx.fill();
+        // Highlight
+        ctx.fillStyle = '#FFFFFF';
+        ctx.globalAlpha = 0.5;
+        ctx.beginPath();
+        ctx.ellipse(-5, -5, 4, 3, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      function drawStar() {
+        // 5-pointed star
+        ctx.fillStyle = '#FFD93D';
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? 14 : 6;
+          const a = i * Math.PI / 5 - Math.PI / 2;
+          const xx = Math.cos(a) * r;
+          const yy = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(xx, yy);
+          else ctx.lineTo(xx, yy);
+        }
+        ctx.closePath();
+        ctx.fill();
+        // Glow
+        ctx.fillStyle = '#FFFFFF';
+        ctx.globalAlpha = 0.7;
+        ctx.beginPath();
+        ctx.arc(-2, -3, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        // tiny sparkles around
+        ctx.fillStyle = '#FFD93D';
+        for (let i = 0; i < 3; i++) {
+          const a = i * 2.1;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * 22, Math.sin(a) * 22, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawFloatScores() {
+        for (const fs of floatScores) {
+          ctx.globalAlpha = Math.max(0, fs.life);
+          ctx.fillStyle = fs.color;
+          ctx.font = 'bold 24px "Inter", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(fs.text, fs.x, fs.y);
+        }
+        ctx.globalAlpha = 1;
+        ctx.textAlign = 'start';
+      }
+
+      function roundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y,     x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x,     y + h, r);
+        ctx.arcTo(x,     y + h, x,     y,     r);
+        ctx.arcTo(x,     y,     x + w, y,     r);
+        ctx.closePath();
+      }
+
+      function drawFlower(ob) {
+        // Flower obstacle: stem + bud
+        const x = ob.x, baseY = GROUND_Y + 14;
+        // stem
+        ctx.strokeStyle = COLOR.flowerStem;
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x + ob.w / 2, baseY);
+        ctx.quadraticCurveTo(x + ob.w / 2 + ob.bend, baseY - ob.h * 0.6,
+                             x + ob.w / 2,            baseY - ob.h + 12);
+        ctx.stroke();
+        // leaf
+        ctx.fillStyle = COLOR.flowerLeaf;
+        ctx.beginPath();
+        ctx.ellipse(x + ob.w / 2 + 9, baseY - ob.h * 0.45, 9, 5, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // bud
+        const cx = x + ob.w / 2, cy = baseY - ob.h + 12;
+        const budColor = [COLOR.flowerBud1, COLOR.flowerBud2, COLOR.flowerBud3][ob.bud];
+        // petals
+        ctx.fillStyle = budColor;
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2 + ob.spin;
+          const px = cx + Math.cos(a) * 11;
+          const py = cy + Math.sin(a) * 11;
+          ctx.beginPath();
+          ctx.arc(px, py, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // center
+        ctx.fillStyle = COLOR.sparkle;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawSparkles() {
+        for (const s of sparkles) {
+          ctx.globalAlpha = Math.max(0, s.life);
+          ctx.fillStyle = s.color || COLOR.sparkle;
+          ctx.font = `${10 + s.life * 10}px serif`;
+          ctx.fillText('✦', s.x, s.y);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function drawScoreInCanvas() {
+        ctx.font = 'italic 32px "Playfair Display", serif';
+        ctx.fillStyle = COLOR.ground;
+        ctx.textAlign = 'right';
+        ctx.fillText(`score · ${Math.floor(score)}`, W - 30, 60);
+        ctx.textAlign = 'start';
+      }
+
+      function spawnFood() {
+        const total = FOOD_WEIGHTS.reduce((a, b) => a + b, 0);
+        let r = Math.random() * total;
+        let type = FOOD_TYPES[0];
+        for (let i = 0; i < FOOD_TYPES.length; i++) {
+          r -= FOOD_WEIGHTS[i];
+          if (r <= 0) { type = FOOD_TYPES[i]; break; }
+        }
+        // Spawn at mouth height (or slightly lower for bigger items)
+        const y = GROUND_Y - 80 + (Math.random() - 0.5) * 30;
+        foods.push({
+          x: W + 40,
+          y: y,
+          type,
+          bob: Math.random() * Math.PI * 2,
+          eaten: false,
+        });
+      }
+
+      // ---------- Update / loop ----------
+      function update(dt) {
+        // Always animate dino + clouds + ground (even idle)
+        player.legPhase += dt * 14;
+        player.bouncePhase += dt * 3;
+        player.blinkTimer += dt;
+        if (player.blinkTimer > 4) {
+          player.eyeClosed = true;
+          if (player.blinkTimer > 4.15) { player.eyeClosed = false; player.blinkTimer = 0; }
+        }
+        if (player.mouthOpen > 0) {
+          player.mouthTimer += dt;
+          if (player.mouthTimer > 0.35) {
+            player.mouthOpen = Math.max(0, player.mouthOpen - dt * 5);
+            if (player.mouthOpen <= 0) player.mouthTimer = 0;
+          }
+        }
+        if (player.happyTimer > 0) player.happyTimer -= dt;
+
+        for (const c of clouds) c.x -= c.vx * dt;
+        clouds = clouds.filter(c => c.x + c.r * 3 > 0);
+        if (clouds.length < 5 && Math.random() < 0.006) spawnCloud();
+
+        // Ground always scrolls (slowly idle, faster playing)
+        groundOffset += (state === 'playing' ? speed : BASE_SPEED * 0.55) * dt;
+
+        if (state !== 'playing') return;
+        runTime += dt;
+        speed = Math.min(MAX_SPEED, BASE_SPEED + runTime * 9);
+
+        // Spawn food
+        nextSpawn -= speed * dt;
+        if (nextSpawn <= 0) {
+          spawnFood();
+          nextSpawn = 230 + Math.random() * 200 - (speed - BASE_SPEED) * 0.18;
+          nextSpawn = Math.max(160, nextSpawn);
+        }
+
+        // Move foods
+        for (const f of foods) {
+          if (f.eaten) continue;
+          f.x -= speed * dt;
+          f.bob += dt * 3;
+        }
+
+        // Auto-eat: when food reaches dino mouth zone (mouth ~84px above feet at 1.5x scale)
+        const mouthX = player.x + 30, mouthY = player.y - 84;
+        for (const f of foods) {
+          if (f.eaten) continue;
+          const dx = f.x - mouthX, dy = f.y - mouthY;
+          if (Math.sqrt(dx*dx + dy*dy) < 42) {
+            eatFood(f, 1);
+          }
+        }
+
+        // Drop sparkles around the eating dino
+        if (Math.random() < 0.02) {
+          sparkles.push({
+            x: player.x + 20 + Math.random() * 30,
+            y: player.y - 40 - Math.random() * 20,
+            life: 0.7,
+            color: COLOR.sparkle,
+          });
+        }
+
+        // Cleanup
+        foods = foods.filter(f => !f.eaten && f.x > -40);
+        for (const s of sparkles) s.life -= dt * 1.4;
+        sparkles = sparkles.filter(s => s.life > 0);
+        for (const fs of floatScores) { fs.y -= dt * 60; fs.life -= dt * 1.0; }
+        floatScores = floatScores.filter(fs => fs.life > 0);
+
+        // Running adds a small idle score increment
+        score += dt * 2;
+        scoreEl.textContent = Math.floor(score);
+
+        // Save high score live
+        if (Math.floor(score) > best) {
+          best = Math.floor(score);
+          localStorage.setItem('rritika-dino-best', String(best));
+          bestEl.textContent = best;
+        }
+      }
+
+      function render() {
+        drawSky();
+        drawClouds();
+        drawGround();
+        drawFood();
+        drawDino(player.x, player.y);
+        drawSparkles();
+        drawFloatScores();
+        if (state === 'playing') drawScoreInCanvas();
+      }
+
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
+        lastTime = now;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      // Initial render frame
+      render();
+      requestAnimationFrame(loop);
+    })();
+
+    // Reveal-on-scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ============================================================
+       SPOKE DEMO — Plutchik wheel projection
+       ============================================================ */
+    (function spokeDemo() {
+      const svg = document.getElementById('spokeSvg');
+      const input = document.getElementById('spokeInput');
+      const btn = document.getElementById('spokeBtn');
+      const roMatch = document.getElementById('roMatch');
+      const roOpp = document.getElementById('roOpp');
+      const roKin = document.getElementById('roKin');
+      const hintsContainer = document.querySelector('#spokeDemo .spoke-hints');
+      if (!svg) return;
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      // 8 primary emotions on Plutchik wheel, clockwise from top, 45° apart.
+      // The "opposite" is 180° away (index +4 mod 8).
+      const EMOTIONS = [
+        { name: 'Joy',          color: '#F5D547', dyadCW: 'Love'         },
+        { name: 'Trust',        color: '#A5D67B', dyadCW: 'Submission'   },
+        { name: 'Fear',         color: '#5C9E6F', dyadCW: 'Awe'          },
+        { name: 'Surprise',     color: '#88C2D8', dyadCW: 'Disapproval'  },
+        { name: 'Sadness',      color: '#5C7AB6', dyadCW: 'Remorse'      },
+        { name: 'Disgust',      color: '#A569B7', dyadCW: 'Contempt'     },
+        { name: 'Anger',        color: '#E76C5F', dyadCW: 'Aggressiveness'},
+        { name: 'Anticipation', color: '#F09853', dyadCW: 'Optimism'     },
+      ];
+
+      // Word → emotion mapping. Returns { sector: 0-7, dyadOffset: -0.5..0.5, intensity: 0..1 }
+      // dyadOffset = 0 is pure primary; ±0.5 is exactly between two primaries (dyad).
+      const WORD_MAP = {
+        // Joy (sector 0)
+        joy: [0, 0, 1.0], happy: [0, 0, 0.85], cheerful: [0, 0, 0.8],
+        ecstasy: [0, 0, 1.0], elated: [0, 0, 0.9], delight: [0, 0, 0.85],
+        // Joy + Trust (dyad: Love)
+        love: [0, 0.5, 0.95], adoration: [0, 0.5, 0.9], affection: [0, 0.5, 0.8],
+        fondness: [0, 0.5, 0.75],
+        // Trust (sector 1)
+        trust: [1, 0, 1.0], faith: [1, 0, 0.9], believe: [1, 0, 0.8],
+        acceptance: [1, 0, 0.85], admiration: [1, 0, 0.95],
+        // Trust + Fear (dyad: Submission)
+        submission: [1, 0.5, 0.9], humility: [1, 0.5, 0.8], modesty: [1, 0.5, 0.7],
+        // Fear (sector 2)
+        fear: [2, 0, 1.0], scared: [2, 0, 0.85], anxious: [2, 0, 0.75],
+        terror: [2, 0, 1.0], apprehensive: [2, 0, 0.7], worried: [2, 0, 0.7],
+        // Fear + Surprise (dyad: Awe)
+        awe: [2, 0.5, 0.95], wonder: [2, 0.5, 0.85], amazement: [2, 0.5, 0.85],
+        // Surprise (sector 3)
+        surprise: [3, 0, 1.0], shocked: [3, 0, 0.9], amazed: [3, 0, 0.85],
+        astonished: [3, 0, 0.9], startled: [3, 0, 0.8],
+        // Surprise + Sadness (dyad: Disapproval)
+        disapproval: [3, 0.5, 0.9], disappointed: [3, 0.5, 0.8],
+        // Sadness (sector 4)
+        sad: [4, 0, 0.9], sadness: [4, 0, 1.0], grief: [4, 0, 1.0],
+        lonely: [4, 0, 0.8], depressed: [4, 0, 0.95], melancholy: [4, 0, 0.85],
+        sorrow: [4, 0, 0.9],
+        // Sadness + Disgust (dyad: Remorse)
+        remorse: [4, 0.5, 0.9], regret: [4, 0.5, 0.85], guilty: [4, 0.5, 0.8],
+        // Disgust (sector 5)
+        disgust: [5, 0, 1.0], gross: [5, 0, 0.75], revulsion: [5, 0, 0.95],
+        loathing: [5, 0, 0.95], hatred: [5, 0, 0.95], hate: [5, 0, 0.9],
+        // Disgust + Anger (dyad: Contempt)
+        contempt: [5, 0.5, 0.9], scorn: [5, 0.5, 0.85],
+        // Anger (sector 6)
+        anger: [6, 0, 1.0], angry: [6, 0, 0.95], rage: [6, 0, 1.0],
+        furious: [6, 0, 0.95], irritated: [6, 0, 0.65], annoyed: [6, 0, 0.6],
+        mad: [6, 0, 0.85],
+        // Anger + Anticipation (dyad: Aggressiveness)
+        aggressiveness: [6, 0.5, 0.9], aggression: [6, 0.5, 0.9], hostility: [6, 0.5, 0.85],
+        // Anticipation (sector 7)
+        anticipation: [7, 0, 1.0], hopeful: [7, 0, 0.85], eager: [7, 0, 0.85],
+        vigilant: [7, 0, 0.9], interest: [7, 0, 0.7],
+        // Anticipation + Joy (dyad: Optimism)
+        optimism: [7, 0.5, 0.95], optimistic: [7, 0.5, 0.9], excited: [7, 0.5, 0.85],
+        excitement: [7, 0.5, 0.85], hope: [7, 0.5, 0.85],
+      };
+
+      const cx = 200, cy = 200;
+      const rInner = 60;
+      const rOuter = 165;
+      const rDyad  = 188;
+
+      // Polar to cartesian. We orient Joy at top (-90°).
+      function polar(angleDeg, r) {
+        const a = (angleDeg - 90) * Math.PI / 180;
+        return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
+      }
+
+      function el(name, attrs = {}) {
+        const e = document.createElementNS(SVG_NS, name);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
+      }
+
+      // Build 8 sectors as wedges between rInner and rOuter
+      EMOTIONS.forEach((emo, i) => {
+        const centerAngle = i * 45;
+        const start = centerAngle - 22.5;
+        const end   = centerAngle + 22.5;
+        const p1 = polar(start, rOuter);
+        const p2 = polar(end,   rOuter);
+        const p3 = polar(end,   rInner);
+        const p4 = polar(start, rInner);
+        const d = [
+          `M ${p1.x} ${p1.y}`,
+          `A ${rOuter} ${rOuter} 0 0 1 ${p2.x} ${p2.y}`,
+          `L ${p3.x} ${p3.y}`,
+          `A ${rInner} ${rInner} 0 0 0 ${p4.x} ${p4.y}`,
+          'Z'
+        ].join(' ');
+        const g = el('g', { class: 'spoke-sector', 'data-emo': emo.name });
+        const path = el('path', {
+          d,
+          fill: emo.color,
+          'fill-opacity': '0.72',
+          stroke: 'white',
+          'stroke-width': '2',
+        });
+        g.appendChild(path);
+        // Label
+        const lp = polar(centerAngle, (rInner + rOuter) / 2);
+        const label = el('text', { x: lp.x, y: lp.y, dy: '0.35em' });
+        label.textContent = emo.name;
+        g.appendChild(label);
+        svg.appendChild(g);
+
+        // Dyad label outside
+        const dp = polar(centerAngle + 22.5, rDyad);
+        const dlabel = el('text', { x: dp.x, y: dp.y, dy: '0.35em' });
+        dlabel.setAttribute('class', 'spoke-sector');
+        dlabel.style.fontSize = '8px';
+        dlabel.style.fill = 'rgba(45, 42, 50, 0.55)';
+        dlabel.style.fontStyle = 'italic';
+        dlabel.textContent = emo.dyadCW;
+        svg.appendChild(dlabel);
+      });
+
+      // Center circle
+      svg.appendChild(el('circle', { cx, cy, r: rInner - 4, fill: '#FCF7F4', stroke: 'rgba(45,42,50,0.1)', 'stroke-width': '1' }));
+      const centerLabel1 = el('text', { class: 'spoke-center-text', x: cx, y: cy - 4 });
+      centerLabel1.textContent = 'Plutchik';
+      svg.appendChild(centerLabel1);
+      const centerLabel2 = el('text', { class: 'spoke-center-text', x: cx, y: cy + 12 });
+      centerLabel2.textContent = 'geometry';
+      svg.appendChild(centerLabel2);
+
+      // Opposition line (across center) — initially hidden
+      const oppLine = el('line', {
+        class: 'spoke-line',
+        x1: cx, y1: cy, x2: cx, y2: cy,
+        stroke: '#5C7AB6', 'stroke-width': '1.5', opacity: 0,
+      });
+      svg.appendChild(oppLine);
+
+      // Kinship line
+      const kinLine = el('line', {
+        class: 'spoke-line',
+        x1: cx, y1: cy, x2: cx, y2: cy,
+        stroke: '#6B8E5C', 'stroke-width': '1.5', opacity: 0,
+      });
+      svg.appendChild(kinLine);
+
+      // Target dot glow
+      const targetGlow = el('circle', { class: 'spoke-target-glow', cx, cy, r: 22, fill: '#C76C8A', opacity: 0 });
+      svg.appendChild(targetGlow);
+      // Target dot
+      const target = el('circle', { class: 'spoke-target', cx, cy, r: 7, fill: '#C76C8A', stroke: 'white', 'stroke-width': '2.5', opacity: 0 });
+      svg.appendChild(target);
+
+      function projectWord(raw) {
+        const word = raw.toLowerCase().trim().replace(/[^a-z]/g, '');
+        if (!word) return null;
+        // Direct lookup
+        if (WORD_MAP[word]) return WORD_MAP[word];
+        // Try stems
+        const stems = [word, word.replace(/ing$/, ''), word.replace(/ed$/, ''), word.replace(/s$/, '')];
+        for (const s of stems) {
+          if (WORD_MAP[s]) return WORD_MAP[s];
+        }
+        // Fuzzy: substring match
+        for (const k in WORD_MAP) {
+          if (k.includes(word) || word.includes(k)) return WORD_MAP[k];
+        }
+        return null;
+      }
+
+      function place(emoSpec, raw) {
+        const [sector, dyadOffset, intensity] = emoSpec;
+        // Angle: sector × 45° + dyadOffset × 45° (so +0.5 lands midway between sector and next)
+        const angle = (sector + dyadOffset) * 45;
+        // Radius: high intensity → toward outer; low → toward center
+        const r = rInner + (rOuter - rInner) * (0.30 + 0.65 * intensity);
+        const p = polar(angle, r);
+        target.setAttribute('cx', p.x);
+        target.setAttribute('cy', p.y);
+        target.setAttribute('opacity', '1');
+        targetGlow.setAttribute('cx', p.x);
+        targetGlow.setAttribute('cy', p.y);
+        targetGlow.setAttribute('opacity', '0.35');
+
+        // Opposite (180° across)
+        const oppAngle = angle + 180;
+        const oppP = polar(oppAngle, r);
+        oppLine.setAttribute('x1', p.x); oppLine.setAttribute('y1', p.y);
+        oppLine.setAttribute('x2', oppP.x); oppLine.setAttribute('y2', oppP.y);
+        oppLine.setAttribute('opacity', '0.55');
+
+        // Kinship — to nearest primary on either side
+        const primaryIdx = Math.round(sector + dyadOffset) % 8;
+        const adjIdx = (primaryIdx + 1) % 8;
+        const kinP = polar(adjIdx * 45, (rInner + rOuter) / 2);
+        kinLine.setAttribute('x1', p.x); kinLine.setAttribute('y1', p.y);
+        kinLine.setAttribute('x2', kinP.x); kinLine.setAttribute('y2', kinP.y);
+        kinLine.setAttribute('opacity', '0.45');
+
+        // Readouts
+        const closestName = (Math.abs(dyadOffset) > 0.25)
+          ? EMOTIONS[sector].dyadCW + '  (' + EMOTIONS[sector].name + ' + ' + EMOTIONS[(sector + 1) % 8].name + ')'
+          : EMOTIONS[primaryIdx].name + ' (intensity ' + Math.round(intensity * 100) + '%)';
+        roMatch.textContent = closestName;
+        const oppPrimaryIdx = (primaryIdx + 4) % 8;
+        roOpp.textContent = EMOTIONS[oppPrimaryIdx].name;
+        roKin.textContent = EMOTIONS[(primaryIdx + 1) % 8].name + ' · ' + EMOTIONS[(primaryIdx + 7) % 8].name;
+      }
+
+      function run() {
+        const raw = input.value;
+        if (!raw.trim()) return;
+        const r = projectWord(raw);
+        if (!r) {
+          roMatch.textContent = '"' + raw + '" — outside dictionary · try love, fear, awe, rage...';
+          roOpp.textContent = '—';
+          roKin.textContent = '—';
+          target.setAttribute('opacity', '0');
+          targetGlow.setAttribute('opacity', '0');
+          oppLine.setAttribute('opacity', '0');
+          kinLine.setAttribute('opacity', '0');
+          return;
+        }
+        place(r, raw);
+      }
+
+      btn.addEventListener('click', run);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+      hintsContainer.addEventListener('click', (e) => {
+        const w = e.target.getAttribute('data-word');
+        if (w) { input.value = w; run(); }
+      });
+
+      // Default: project "love"
+      input.value = 'love';
+      setTimeout(run, 500);
+    })();
+
+    /* ============================================================
+       DIFFUSION REASONING DEMO — noisy text denoises into conclusion
+       ============================================================ */
+    (function diffusionDemo() {
+      const presetsEl = document.getElementById('diffPresets');
+      const p1El = document.getElementById('diffP1');
+      const p2El = document.getElementById('diffP2');
+      const concEl = document.getElementById('diffConclusion');
+      const stageEl = document.getElementById('diffStage');
+      const meterEl = document.getElementById('diffMeter');
+      const pctEl   = document.getElementById('diffPct');
+      const runBtn  = document.getElementById('diffRun');
+      if (!presetsEl) return;
+
+      const PRESETS = [
+        {
+          name: 'Mortal Socrates',
+          p1: 'All humans are mortal.',
+          p2: 'Socrates is a human.',
+          c:  'Therefore, Socrates is mortal.',
+        },
+        {
+          name: 'Modus ponens',
+          p1: 'If it rains, the ground gets wet.',
+          p2: 'It is raining.',
+          c:  'Therefore, the ground is wet.',
+        },
+        {
+          name: 'Hypothetical syllogism',
+          p1: 'All cats are mammals.',
+          p2: 'All mammals are animals.',
+          c:  'Therefore, all cats are animals.',
+        },
+        {
+          name: 'Disjunctive',
+          p1: 'Either the suspect is guilty or innocent.',
+          p2: 'The suspect is not guilty.',
+          c:  'Therefore, the suspect is innocent.',
+        },
+      ];
+
+      let activeIdx = 0;
+      let isRunning = false;
+      const NOISE_CHARS = 'abcdefghijklmnopqrstuvwxyz!@#$%^&*<>?/';
+
+      function loadPreset(idx) {
+        activeIdx = idx;
+        const p = PRESETS[idx];
+        p1El.textContent = p.p1;
+        p2El.textContent = p.p2;
+        concEl.innerHTML = '<span class="noise-char">' + makeNoise(p.c.length) + '</span>';
+        meterEl.style.width = '0%';
+        pctEl.textContent = '0%';
+        [...presetsEl.children].forEach((b, i) => b.classList.toggle('active', i === idx));
+      }
+
+      function makeNoise(len) {
+        let s = '';
+        for (let i = 0; i < len; i++) {
+          const c = PRESETS[activeIdx].c[i];
+          if (c === ' ' || c === '.' || c === ',') s += c;
+          else s += NOISE_CHARS[Math.floor(Math.random() * NOISE_CHARS.length)];
+        }
+        return s;
+      }
+
+      // Render the conclusion text with a given noise level (0..1, 1 = fully noisy)
+      function renderStep(noiseLevel, lockedMask) {
+        const target = PRESETS[activeIdx].c;
+        const len = target.length;
+        // Build mask of which characters are "settled" (clean)
+        let html = '';
+        for (let i = 0; i < len; i++) {
+          const ch = target[i];
+          if (ch === ' ' || ch === '.' || ch === ',') {
+            html += ch;
+            continue;
+          }
+          if (lockedMask[i]) {
+            html += '<span class="clean-char">' + ch + '</span>';
+          } else if (Math.random() > noiseLevel) {
+            // settle this character now
+            lockedMask[i] = true;
+            html += '<span class="clean-char">' + ch + '</span>';
+          } else {
+            const r = NOISE_CHARS[Math.floor(Math.random() * NOISE_CHARS.length)];
+            html += '<span class="noise-char">' + r + '</span>';
+          }
+        }
+        concEl.innerHTML = html;
+      }
+
+      function run() {
+        if (isRunning) return;
+        isRunning = true;
+        runBtn.disabled = true;
+        stageEl.classList.add('running');
+        const target = PRESETS[activeIdx].c;
+        const lockedMask = new Array(target.length).fill(false);
+        const totalSteps = 36;
+        let step = 0;
+
+        const timer = setInterval(() => {
+          step++;
+          const t = step / totalSteps;            // 0 → 1
+          const noiseLevel = Math.pow(1 - t, 1.2); // decays toward 0
+          renderStep(noiseLevel, lockedMask);
+          const consistency = Math.min(100, Math.round(t * 100));
+          meterEl.style.width = consistency + '%';
+          pctEl.textContent = consistency + '%';
+
+          if (step >= totalSteps) {
+            clearInterval(timer);
+            // Final: ensure all clean
+            for (let i = 0; i < target.length; i++) lockedMask[i] = true;
+            renderStep(0, lockedMask);
+            meterEl.style.width = '100%';
+            pctEl.textContent = '100%';
+            isRunning = false;
+            runBtn.disabled = false;
+            stageEl.classList.remove('running');
+          }
+        }, 80);
+      }
+
+      // Build preset buttons
+      PRESETS.forEach((p, i) => {
+        const b = document.createElement('button');
+        b.textContent = p.name;
+        b.type = 'button';
+        b.addEventListener('click', () => loadPreset(i));
+        presetsEl.appendChild(b);
+      });
+      loadPreset(0);
+
+      runBtn.addEventListener('click', run);
+    })();
+
+    /* ============================================================
+       CONTACT FORM — builds a mailto: link with subject + body
+       ============================================================ */
+    (function contactForm() {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+      const TO_EMAIL = 'rxl895@case.edu';
+      const status = document.getElementById('cfStatus');
+      const statusText = document.getElementById('cfStatusText');
+
+      function showStatus(text, ok = true) {
+        status.classList.remove('ok', 'err');
+        status.classList.add(ok ? 'ok' : 'err');
+        statusText.textContent = text;
+        status.classList.add('is-on');
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name    = document.getElementById('cf-name').value.trim();
+        const email   = document.getElementById('cf-email').value.trim();
+        const subject = document.getElementById('cf-subject').value.trim();
+        const message = document.getElementById('cf-message').value.trim();
+
+        if (!subject) {
+          showStatus('Please add a subject so I know what your note is about.', false);
+          document.getElementById('cf-subject').focus();
+          return;
+        }
+        if (!message || message.length < 3) {
+          showStatus('Please add a short message before sending.', false);
+          document.getElementById('cf-message').focus();
+          return;
+        }
+
+        // Compose the email body, including sender attribution if provided
+        const lines = [];
+        if (name)  lines.push(`From: ${name}`);
+        if (email) lines.push(`Reply-to: ${email}`);
+        if (lines.length) lines.push('', '— — —', '');
+        lines.push(message);
+        lines.push('', '', '— sent from your portfolio contact form');
+        const body = lines.join('\n');
+
+        const url =
+          'mailto:' + TO_EMAIL +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body='    + encodeURIComponent(body);
+
+        // Open the user's mail client
+        window.location.href = url;
+
+        // Friendly confirmation
+        showStatus(
+          'Your email app should have just opened with your message ready to send. ' +
+          'If nothing happened, you can email me directly at ' + TO_EMAIL + '.',
+          true
+        );
+      });
+    })();
+  </script>
+</body>
+</html>
